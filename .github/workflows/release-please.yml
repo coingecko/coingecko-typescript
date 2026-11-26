@@ -18,3 +18,19 @@ jobs:
         id: release
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+
+      # Back-sync to the -staging repo otherwise waits for its 6h cron (incident 2026-10-27: 4h gap).
+      # continue-on-error: the release is already cut, a dispatch failure must not fail the job.
+      - name: Dispatch prod-released to staging repo
+        if: ${{ steps.release.outputs.release_created == 'true' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.STAGING_DISPATCH_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "::warning::STAGING_DISPATCH_TOKEN not set — skipping prod-released dispatch; staging will back-sync on the 6h cron"
+            exit 0
+          fi
+          TARGET="${GITHUB_REPOSITORY}-staging"
+          gh api -X POST "repos/$TARGET/dispatches" -f event_type=prod-released
