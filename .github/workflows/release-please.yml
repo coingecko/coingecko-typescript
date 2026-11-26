@@ -19,8 +19,8 @@ jobs:
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
 
-      # Back-sync to the -staging repo otherwise waits for its 6h cron (incident 2026-10-27: 4h gap).
-      # continue-on-error: the release is already cut, a dispatch failure must not fail the job.
+      # After a release, tell the -staging repo to back-sync from production now instead of on its 6h cron.
+      # Skips with a warning if STAGING_DISPATCH_TOKEN is not set; a failed dispatch does not fail the release job.
       - name: Dispatch prod-released to staging repo
         if: ${{ steps.release.outputs.release_created == 'true' }}
         continue-on-error: true
