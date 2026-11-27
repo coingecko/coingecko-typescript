@@ -23,6 +23,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   # Serialize fast-forward pushes to production so two close-together config
@@ -81,3 +82,33 @@ jobs:
           fi
           git push production origin/main:refs/heads/main
           echo "Fast-forwarded production/main to staging/main."
+
+      - name: Alert Slack on failure
+        if: ${{ failure() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLACK_WEBHOOK: ${{ secrets.SDK_ALERT_SLACK_WEBHOOK }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUNBOOK_URL: ${{ github.server_url }}/${{ github.repository }}/wiki#when-the-alert-fires
+        run: |
+          if [ -z "${SLACK_WEBHOOK:-}" ]; then
+            echo "::warning::SDK_ALERT_SLACK_WEBHOOK not set — skipping failure alert"
+            exit 0
+          fi
+          WF_ID=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" -q .workflow_id || true)
+          PREV=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WF_ID/runs?status=completed&per_page=20" \
+            -q "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and (.conclusion == \"success\" or .conclusion == \"failure\"))][0].conclusion" || true)
+          if [ "$PREV" = "failure" ]; then
+            if [ "$(date -u +%H)" != "00" ]; then
+              echo "Previous run also failed; already alerted. Daily reminder goes out on the 00 UTC run."
+              exit 0
+            fi
+            STATUS="is still failing"
+          else
+            STATUS="failed"
+          fi
+          jq -n \
+            --arg wf "$GITHUB_WORKFLOW" --arg repo "$GITHUB_REPOSITORY" --arg status "$STATUS" \
+            --arg run "$RUN_URL" --arg runbook "$RUNBOOK_URL" \
+            '{text: ":rotating_light: *\($wf)* \($status) in `\($repo)`\nRun: \($run)\nWhat to do: \($runbook)"}' \
+            | curl -fsS -X POST -H 'Content-Type: application/json' --data @- "$SLACK_WEBHOOK"
