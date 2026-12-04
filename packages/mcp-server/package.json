@@ -78,15 +78,18 @@
     "tsconfig-paths": "^4.0.0"
   },
   "overrides": {
-    "tmp": "^0.2.6"
+    "tmp": "^0.2.6",
+    "cross-spawn": "^7.1.0"
   },
   "pnpm": {
     "overrides": {
-      "tmp": "^0.2.6"
+      "tmp": "^0.2.6",
+      "cross-spawn": "^7.1.0"
     }
   },
   "resolutions": {
-    "tmp": "^0.2.6"
+    "tmp": "^0.2.6",
+    "cross-spawn": "^7.1.0"
   },
   "imports": {
     "@coingecko/coingecko-mcp": ".",
