@@ -1,5 +1,12 @@
 # Changelog
 
+## [9.1.1](https://github.com/coingecko/coingecko-typescript/compare/v9.1.0...v9.1.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** resolve SOC2 Dependabot alerts (SC-346, SC-348) ([683ba51](https://github.com/coingecko/coingecko-typescript/commit/683ba51cf03e18677cf0944c6f228b7067588a4d))
+
 ## [9.1.0](https://github.com/coingecko/coingecko-typescript/compare/v9.0.0...v9.1.0) (2026-11-16)
 
 
