@@ -1,6 +1,14 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-export { Derivatives, type DerivativeGetResponse } from './derivatives';
+export {
+  Derivatives,
+  type DerivativeGetResponse,
+  type DerivativeGetLiquidationHeatmapResponse,
+  type DerivativeGetLiquidationMapResponse,
+  type DerivativeGetParams,
+  type DerivativeGetLiquidationHeatmapParams,
+  type DerivativeGetLiquidationMapParams,
+} from './derivatives';
 export {
   Exchanges,
   type ExchangeGetResponse,

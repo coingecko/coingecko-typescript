@@ -27,6 +27,8 @@ export interface SearchGetResponse {
   icos: Array<SearchGetResponse.Ico>;
 
   nfts: Array<SearchGetResponse.NFT>;
+
+  rwas: Array<SearchGetResponse.Rwa>;
 }
 
 export namespace SearchGetResponse {
@@ -128,6 +130,28 @@ export namespace SearchGetResponse {
      * NFT collection thumb image URL
      */
     thumb: string;
+  }
+
+  export interface Rwa {
+    /**
+     * RWA ID
+     */
+    id: string;
+
+    /**
+     * RWA asset type
+     */
+    asset_type: 'stock' | 'commodity' | 'etf';
+
+    /**
+     * RWA name
+     */
+    name: string;
+
+    /**
+     * RWA symbol
+     */
+    symbol: string;
   }
 }
 

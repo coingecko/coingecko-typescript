@@ -5,8 +5,22 @@ export {
   type AssetPlatformGetResponse,
   type AssetPlatformGetParams,
 } from './asset-platforms';
-export { Coins, type CoinGetIDResponse, type CoinGetIDParams } from './coins/coins';
-export { Derivatives, type DerivativeGetResponse } from './derivatives/derivatives';
+export {
+  Coins,
+  type CoinGetIDResponse,
+  type CoinGetMegafilterResponse,
+  type CoinGetIDParams,
+  type CoinGetMegafilterParams,
+} from './coins/coins';
+export {
+  Derivatives,
+  type DerivativeGetResponse,
+  type DerivativeGetLiquidationHeatmapResponse,
+  type DerivativeGetLiquidationMapResponse,
+  type DerivativeGetParams,
+  type DerivativeGetLiquidationHeatmapParams,
+  type DerivativeGetLiquidationMapParams,
+} from './derivatives/derivatives';
 export { Entities, type EntityGetListResponse, type EntityGetListParams } from './entities';
 export { ExchangeRates, type ExchangeRateGetResponse } from './exchange-rates';
 export {

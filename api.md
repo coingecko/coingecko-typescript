@@ -13,10 +13,12 @@ Methods:
 Types:
 
 - <code><a href="./src/resources/coins/coins.ts">CoinGetIDResponse</a></code>
+- <code><a href="./src/resources/coins/coins.ts">CoinGetMegafilterResponse</a></code>
 
 Methods:
 
 - <code title="get /coins/{id}">client.coins.<a href="./src/resources/coins/coins.ts">getID</a>(id, { ...params }) -> CoinGetIDResponse</code>
+- <code title="get /coins/megafilter">client.coins.<a href="./src/resources/coins/coins.ts">getMegafilter</a>({ ...params }) -> CoinGetMegafilterResponse</code>
 
 ## Categories
 
@@ -168,10 +170,14 @@ Methods:
 Types:
 
 - <code><a href="./src/resources/derivatives/derivatives.ts">DerivativeGetResponse</a></code>
+- <code><a href="./src/resources/derivatives/derivatives.ts">DerivativeGetLiquidationHeatmapResponse</a></code>
+- <code><a href="./src/resources/derivatives/derivatives.ts">DerivativeGetLiquidationMapResponse</a></code>
 
 Methods:
 
-- <code title="get /derivatives">client.derivatives.<a href="./src/resources/derivatives/derivatives.ts">get</a>() -> DerivativeGetResponse</code>
+- <code title="get /derivatives">client.derivatives.<a href="./src/resources/derivatives/derivatives.ts">get</a>({ ...params }) -> DerivativeGetResponse</code>
+- <code title="get /derivatives/liquidation_heatmap">client.derivatives.<a href="./src/resources/derivatives/derivatives.ts">getLiquidationHeatmap</a>({ ...params }) -> DerivativeGetLiquidationHeatmapResponse</code>
+- <code title="get /derivatives/liquidation_map">client.derivatives.<a href="./src/resources/derivatives/derivatives.ts">getLiquidationMap</a>({ ...params }) -> DerivativeGetLiquidationMapResponse</code>
 
 ## Exchanges
 
@@ -484,6 +490,16 @@ Methods:
 - <code title="get /onchain/networks/{network}/pools/{pool_address}/trades">client.onchain.networks.pools.trades.<a href="./src/resources/onchain/networks/pools/trades.ts">get</a>(poolAddress, { ...params }) -> TradeGetResponse</code>
 - <code title="get /onchain/networks/{network}/pools/{pool_address}/trades/range">client.onchain.networks.pools.trades.<a href="./src/resources/onchain/networks/pools/trades.ts">getRange</a>(poolAddress, { ...params }) -> TradeGetRangeResponse</code>
 
+### StatsChart
+
+Types:
+
+- <code><a href="./src/resources/onchain/networks/stats-chart.ts">StatsChartGetResponse</a></code>
+
+Methods:
+
+- <code title="get /onchain/networks/{network}/stats_chart">client.onchain.networks.statsChart.<a href="./src/resources/onchain/networks/stats-chart.ts">get</a>(network, { ...params }) -> StatsChartGetResponse</code>
+
 ### Tokens
 
 Types:
@@ -710,6 +726,16 @@ Types:
 Methods:
 
 - <code title="get /onchain/wallets/{address}/pnl">client.onchain.wallets.pnl.<a href="./src/resources/onchain/wallets/pnl.ts">get</a>(address, { ...params }) -> PnlGetResponse</code>
+
+### PnlChart
+
+Types:
+
+- <code><a href="./src/resources/onchain/wallets/pnl-chart.ts">PnlChartGetResponse</a></code>
+
+Methods:
+
+- <code title="get /onchain/wallets/{address}/pnl_chart">client.onchain.wallets.pnlChart.<a href="./src/resources/onchain/wallets/pnl-chart.ts">get</a>(address, { ...params }) -> PnlChartGetResponse</code>
 
 # Ping
 

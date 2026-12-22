@@ -2,4 +2,5 @@
 
 export { Balances, type BalanceGetResponse, type BalanceGetParams } from './balances';
 export { Pnl, type PnlGetResponse, type PnlGetParams } from './pnl';
+export { PnlChart, type PnlChartGetResponse, type PnlChartGetParams } from './pnl-chart';
 export { Wallets } from './wallets';

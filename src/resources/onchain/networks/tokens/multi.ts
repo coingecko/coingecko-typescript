@@ -140,6 +140,11 @@ export namespace MultiGetAddressesResponse {
           sellers?: number;
 
           sells?: number;
+
+          /**
+           * Number of unique wallets that bought or sold within the timeframe
+           */
+          unique_traders?: number | null;
         }
 
         export interface H24 {
@@ -150,6 +155,11 @@ export namespace MultiGetAddressesResponse {
           sellers?: number;
 
           sells?: number;
+
+          /**
+           * Number of unique wallets that bought or sold within the timeframe
+           */
+          unique_traders?: number | null;
         }
 
         export interface H6 {
@@ -160,6 +170,11 @@ export namespace MultiGetAddressesResponse {
           sellers?: number;
 
           sells?: number;
+
+          /**
+           * Number of unique wallets that bought or sold within the timeframe
+           */
+          unique_traders?: number | null;
         }
 
         export interface M15 {
@@ -170,6 +185,11 @@ export namespace MultiGetAddressesResponse {
           sellers?: number;
 
           sells?: number;
+
+          /**
+           * Number of unique wallets that bought or sold within the timeframe
+           */
+          unique_traders?: number | null;
         }
 
         export interface M30 {
@@ -180,6 +200,11 @@ export namespace MultiGetAddressesResponse {
           sellers?: number;
 
           sells?: number;
+
+          /**
+           * Number of unique wallets that bought or sold within the timeframe
+           */
+          unique_traders?: number | null;
         }
 
         export interface M5 {
@@ -190,6 +215,11 @@ export namespace MultiGetAddressesResponse {
           sellers?: number;
 
           sells?: number;
+
+          /**
+           * Number of unique wallets that bought or sold within the timeframe
+           */
+          unique_traders?: number | null;
         }
       }
 

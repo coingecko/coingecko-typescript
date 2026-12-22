@@ -69,14 +69,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst assetPlatforms = await client.assetPlatforms.get();\n\nconsole.log(assetPlatforms);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/asset_platforms \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'asset_platforms.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nasset_platforms = client.asset_platforms.get()\nprint(asset_platforms)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/asset_platforms \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -110,14 +110,70 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.coins.getID('bitcoin');\n\nconsole.log(response.id);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/$ID \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.get_id',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.coins.get_id(\n    id="bitcoin",\n)\nprint(response.id)',
       },
+    },
+  },
+  {
+    name: 'get_megafilter',
+    endpoint: '/coins/megafilter',
+    httpMethod: 'get',
+    summary: 'Megafilter for Coins',
+    description:
+      'To query all the supported coins based on various filters across categories, exchanges and market metrics',
+    stainlessPath: '(resource) coins > (method) get_megafilter',
+    qualified: 'client.coins.getMegafilter',
+    params: [
+      'vs_currency: string;',
+      'asset_platform_id?: string;',
+      'category?: string;',
+      'exchange_id?: string;',
+      'fdv_usd_max?: number;',
+      'fdv_usd_min?: number;',
+      'include_rehypothecated?: boolean;',
+      'locale?: string;',
+      'market_cap_fdv_ratio_max?: number;',
+      'market_cap_fdv_ratio_min?: number;',
+      'market_cap_usd_max?: number;',
+      'market_cap_usd_min?: number;',
+      'order?: string;',
+      'page?: number;',
+      'precision?: string;',
+      'price_change_percentage?: string;',
+      "price_change_percentage_duration?: '1h' | '24h' | '7d' | '14d' | '30d';",
+      'price_change_percentage_max?: number;',
+      'price_change_percentage_min?: number;',
+      'price_usd_max?: number;',
+      'price_usd_min?: number;',
+      'sparkline?: boolean;',
+      'volume_usd_max?: number;',
+      'volume_usd_min?: number;',
+    ],
+    response:
+      '{ id: string; ath: number; ath_change_percentage: number; ath_date: string; atl: number; atl_change_percentage: number; atl_date: string; circulating_supply: number; current_price: number; fully_diluted_valuation: number; high_24h: number; image: string; last_updated: string; low_24h: number; market_cap: number; market_cap_change_24h: number; market_cap_change_percentage_24h: number; market_cap_fdv_ratio: number; market_cap_rank: number; max_supply: number; name: string; price_change_24h: number; price_change_percentage_24h: number; roi: { currency?: string; percentage?: number; times?: number; }; symbol: string; total_supply: number; total_volume: number; market_cap_rank_with_rehypothecated?: number; price_change_percentage_14d_in_currency?: number; price_change_percentage_1h_in_currency?: number; price_change_percentage_1y_in_currency?: number; price_change_percentage_200d_in_currency?: number; price_change_percentage_24h_in_currency?: number; price_change_percentage_30d_in_currency?: number; price_change_percentage_7d_in_currency?: number; sparkline_in_7d?: { price?: number[]; }; }[]',
+    markdown:
+      "## get_megafilter\n\n`client.coins.getMegafilter(vs_currency: string, asset_platform_id?: string, category?: string, exchange_id?: string, fdv_usd_max?: number, fdv_usd_min?: number, include_rehypothecated?: boolean, locale?: string, market_cap_fdv_ratio_max?: number, market_cap_fdv_ratio_min?: number, market_cap_usd_max?: number, market_cap_usd_min?: number, order?: string, page?: number, precision?: string, price_change_percentage?: string, price_change_percentage_duration?: '1h' | '24h' | '7d' | '14d' | '30d', price_change_percentage_max?: number, price_change_percentage_min?: number, price_usd_max?: number, price_usd_min?: number, sparkline?: boolean, volume_usd_max?: number, volume_usd_min?: number): { id: string; ath: number; ath_change_percentage: number; ath_date: string; atl: number; atl_change_percentage: number; atl_date: string; circulating_supply: number; current_price: number; fully_diluted_valuation: number; high_24h: number; image: string; last_updated: string; low_24h: number; market_cap: number; market_cap_change_24h: number; market_cap_change_percentage_24h: number; market_cap_fdv_ratio: number; market_cap_rank: number; max_supply: number; name: string; price_change_24h: number; price_change_percentage_24h: number; roi: object; symbol: string; total_supply: number; total_volume: number; market_cap_rank_with_rehypothecated?: number; price_change_percentage_14d_in_currency?: number; price_change_percentage_1h_in_currency?: number; price_change_percentage_1y_in_currency?: number; price_change_percentage_200d_in_currency?: number; price_change_percentage_24h_in_currency?: number; price_change_percentage_30d_in_currency?: number; price_change_percentage_7d_in_currency?: number; sparkline_in_7d?: object; }[]`\n\n**get** `/coins/megafilter`\n\nTo query all the supported coins based on various filters across categories, exchanges and market metrics\n\n### Parameters\n\n- `vs_currency: string`\n  Target currency of coins and market data. \n*refers to [`/simple/supported_vs_currencies`](/reference/simple-supported-currencies)\n\n- `asset_platform_id?: string`\n  Filter based on asset platform ID. \n*refers to [`/asset_platforms`](/reference/asset-platforms-list)\n\n- `category?: string`\n  Filter based on coins' category. \n*refers to [`/coins/categories/list`](/reference/coins-categories-list)\n\n- `exchange_id?: string`\n  Filter based on exchange ID. \n*refers to [`/exchanges/list`](/reference/exchanges-list)\n\n- `fdv_usd_max?: number`\n  Maximum fully diluted valuation in USD\n\n- `fdv_usd_min?: number`\n  Minimum fully diluted valuation in USD\n\n- `include_rehypothecated?: boolean`\n  Include rehypothecated tokens in results. When true, returns `market_cap_rank_with_rehypothecated` field. \nDefault: false\n\n- `locale?: string`\n  Language background. \nDefault: en\n\n- `market_cap_fdv_ratio_max?: number`\n  Maximum market cap to fully diluted valuation ratio \nValid values: 0...1\n\n- `market_cap_fdv_ratio_min?: number`\n  Minimum market cap to fully diluted valuation ratio \nValid values: 0...1\n\n- `market_cap_usd_max?: number`\n  Maximum market cap in USD\n\n- `market_cap_usd_min?: number`\n  Minimum market cap in USD\n\n- `order?: string`\n  Sort result by field. \nDefault: market_cap_desc\n\n- `page?: number`\n  Page through results. \nDefault: 1\n\n- `precision?: string`\n  Decimal places for currency price value\n\n- `price_change_percentage?: string`\n  Include price change percentage timeframe, comma-separated if querying more than 1 timeframe. \nValid values: `1h`, `24h`, `7d`, `14d`, `30d`, `200d`, `1y`\n\n- `price_change_percentage_duration?: '1h' | '24h' | '7d' | '14d' | '30d'`\n  Timeframe for `price_change_percentage_min` and `price_change_percentage_max`. Required when either is set. \nOnly used for filtering. To return price change fields, use `price_change_percentage`.\n\n- `price_change_percentage_max?: number`\n  Maximum price change percentage in USD\n\n- `price_change_percentage_min?: number`\n  Minimum price change percentage in USD\n\n- `price_usd_max?: number`\n  Maximum price in USD\n\n- `price_usd_min?: number`\n  Minimum price in USD\n\n- `sparkline?: boolean`\n  Include sparkline 7-day data. \nDefault: false\n\n- `volume_usd_max?: number`\n  Maximum 24hr trading volume in USD\n\n- `volume_usd_min?: number`\n  Minimum 24hr trading volume in USD\n\n### Returns\n\n- `{ id: string; ath: number; ath_change_percentage: number; ath_date: string; atl: number; atl_change_percentage: number; atl_date: string; circulating_supply: number; current_price: number; fully_diluted_valuation: number; high_24h: number; image: string; last_updated: string; low_24h: number; market_cap: number; market_cap_change_24h: number; market_cap_change_percentage_24h: number; market_cap_fdv_ratio: number; market_cap_rank: number; max_supply: number; name: string; price_change_24h: number; price_change_percentage_24h: number; roi: { currency?: string; percentage?: number; times?: number; }; symbol: string; total_supply: number; total_volume: number; market_cap_rank_with_rehypothecated?: number; price_change_percentage_14d_in_currency?: number; price_change_percentage_1h_in_currency?: number; price_change_percentage_1y_in_currency?: number; price_change_percentage_200d_in_currency?: number; price_change_percentage_24h_in_currency?: number; price_change_percentage_30d_in_currency?: number; price_change_percentage_7d_in_currency?: number; sparkline_in_7d?: { price?: number[]; }; }[]`\n\n### Example\n\n```typescript\nimport Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko();\n\nconst response = await client.coins.getMegafilter({ vs_currency: 'vs_currency' });\n\nconsole.log(response);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.coins.getMegafilter',
+        example:
+          "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.coins.getMegafilter({ vs_currency: 'vs_currency' });\n\nconsole.log(response);",
+      },
       http: {
         example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/$ID \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+          'curl https://pro-api.coingecko.com/api/v3/coins/megafilter \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
+      python: {
+        method: 'coins.get_megafilter',
+        example:
+          'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.coins.get_megafilter(\n    vs_currency="vs_currency",\n)\nprint(response)',
       },
     },
   },
@@ -138,14 +194,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.coins.categories.getList();\n\nconsole.log(response);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/categories/list \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.categories.get_list',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.coins.categories.get_list()\nprint(response)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/categories/list \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -168,14 +224,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst categories = await client.coins.categories.get();\n\nconsole.log(categories);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/categories \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.categories.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ncategories = client.coins.categories.get()\nprint(categories)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/categories \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -198,14 +254,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst circulatingSupplyChart = await client.coins.circulatingSupplyChart.get('id', {\n  days: 'days',\n});\n\nconsole.log(circulatingSupplyChart.circulating_supply);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/circulating_supply_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.circulating_supply_chart.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ncirculating_supply_chart = client.coins.circulating_supply_chart.get(\n    id="id",\n    days="days",\n)\nprint(circulating_supply_chart.circulating_supply)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/circulating_supply_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -228,14 +284,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.coins.circulatingSupplyChart.getRange('id', {\n  from: 'from',\n  to: 'to',\n});\n\nconsole.log(response.circulating_supply);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/circulating_supply_chart/range \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.circulating_supply_chart.get_range',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.coins.circulating_supply_chart.get_range(\n    id="id",\n    from_="from",\n    to="to",\n)\nprint(response.circulating_supply)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/circulating_supply_chart/range \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -259,14 +315,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst contract = await client.coins.contract.get('contract_address', { id: 'id' });\n\nconsole.log(contract.id);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/contract/$CONTRACT_ADDRESS \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.contract.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ncontract = client.coins.contract.get(\n    contract_address="contract_address",\n    id="id",\n)\nprint(contract.id)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/contract/$CONTRACT_ADDRESS \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -296,14 +352,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst marketChart = await client.coins.contract.marketChart.get('contract_address', {\n  id: 'id',\n  days: 'days',\n  vs_currency: 'vs_currency',\n});\n\nconsole.log(marketChart.market_caps);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/contract/$CONTRACT_ADDRESS/market_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.contract.market_chart.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nmarket_chart = client.coins.contract.market_chart.get(\n    contract_address="contract_address",\n    id="id",\n    days="days",\n    vs_currency="vs_currency",\n)\nprint(market_chart.market_caps)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/contract/$CONTRACT_ADDRESS/market_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -334,14 +390,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.coins.contract.marketChart.getRange('contract_address', {\n  id: 'id',\n  from: 'from',\n  to: 'to',\n  vs_currency: 'vs_currency',\n});\n\nconsole.log(response.market_caps);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/contract/$CONTRACT_ADDRESS/market_chart/range \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.contract.market_chart.get_range',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.coins.contract.market_chart.get_range(\n    contract_address="contract_address",\n    id="id",\n    from_="from",\n    to="to",\n    vs_currency="vs_currency",\n)\nprint(response.market_caps)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/contract/$CONTRACT_ADDRESS/market_chart/range \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -365,14 +421,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst history = await client.coins.history.get('id', { date: 'date' });\n\nconsole.log(history.id);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/history \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.history.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nhistory = client.coins.history.get(\n    id="id",\n    date="date",\n)\nprint(history.id)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/history \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -393,14 +449,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.coins.list.getNew();\n\nconsole.log(response);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/list/new \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.list.get_new',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.coins.list.get_new()\nprint(response)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/list/new \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -422,14 +478,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst lists = await client.coins.list.get();\n\nconsole.log(lists);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/list \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.list.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nlists = client.coins.list.get()\nprint(lists)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/list \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -458,14 +514,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst marketChart = await client.coins.marketChart.get('id', {\n  days: 'days',\n  vs_currency: 'vs_currency',\n});\n\nconsole.log(marketChart.market_caps);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/market_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.market_chart.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nmarket_chart = client.coins.market_chart.get(\n    id="id",\n    days="days",\n    vs_currency="vs_currency",\n)\nprint(market_chart.market_caps)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/market_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -495,14 +551,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.coins.marketChart.getRange('id', {\n  from: 'from',\n  to: 'to',\n  vs_currency: 'vs_currency',\n});\n\nconsole.log(response.market_caps);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/market_chart/range \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.market_chart.get_range',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.coins.market_chart.get_range(\n    id="id",\n    from_="from",\n    to="to",\n    vs_currency="vs_currency",\n)\nprint(response.market_caps)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/market_chart/range \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -540,14 +596,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst markets = await client.coins.markets.get({ vs_currency: 'vs_currency' });\n\nconsole.log(markets);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/markets \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.markets.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nmarkets = client.coins.markets.get(\n    vs_currency="vs_currency",\n)\nprint(markets)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/markets \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -575,14 +631,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst ohlcs = await client.coins.ohlc.get('id', { days: '1', vs_currency: 'vs_currency' });\n\nconsole.log(ohlcs);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/ohlc \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.ohlc.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nohlcs = client.coins.ohlc.get(\n    id="id",\n    days="1",\n    vs_currency="vs_currency",\n)\nprint(ohlcs)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/ohlc \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -611,14 +667,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.coins.ohlc.getRange('id', {\n  from: 'from',\n  interval: 'daily',\n  to: 'to',\n  vs_currency: 'vs_currency',\n});\n\nconsole.log(response);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/ohlc/range \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.ohlc.get_range',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.coins.ohlc.get_range(\n    id="id",\n    from_="from",\n    interval="daily",\n    to="to",\n    vs_currency="vs_currency",\n)\nprint(response)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/ohlc/range \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -641,14 +697,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst supplyBreakdown = await client.coins.supplyBreakdown.get('id');\n\nconsole.log(supplyBreakdown.id);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/supply_breakdown \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.supply_breakdown.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nsupply_breakdown = client.coins.supply_breakdown.get(\n    "id",\n)\nprint(supply_breakdown.id)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/supply_breakdown \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -680,14 +736,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst ticker = await client.coins.tickers.get('id');\n\nconsole.log(ticker.name);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/tickers \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.tickers.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nticker = client.coins.tickers.get(\n    id="id",\n)\nprint(ticker.name)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/tickers \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -715,14 +771,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst topGainersLoser = await client.coins.topGainersLosers.get({ vs_currency: 'vs_currency' });\n\nconsole.log(topGainersLoser.top_gainers);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/top_gainers_losers \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.top_gainers_losers.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ntop_gainers_loser = client.coins.top_gainers_losers.get(\n    vs_currency="vs_currency",\n)\nprint(top_gainers_loser.top_gainers)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/top_gainers_losers \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -745,14 +801,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst totalSupplyChart = await client.coins.totalSupplyChart.get('id', { days: 'days' });\n\nconsole.log(totalSupplyChart.total_supply);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/total_supply_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.total_supply_chart.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ntotal_supply_chart = client.coins.total_supply_chart.get(\n    id="id",\n    days="days",\n)\nprint(total_supply_chart.total_supply)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/total_supply_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -775,14 +831,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.coins.totalSupplyChart.getRange('id', { from: 'from', to: 'to' });\n\nconsole.log(response.total_supply);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/total_supply_chart/range \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'coins.total_supply_chart.get_range',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.coins.total_supply_chart.get_range(\n    id="id",\n    from_="from",\n    to="to",\n)\nprint(response.total_supply)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/coins/$ID/total_supply_chart/range \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -794,24 +850,105 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     description: 'To query all the tickers from derivatives exchanges on CoinGecko',
     stainlessPath: '(resource) derivatives > (method) get',
     qualified: 'client.derivatives.get',
+    params: [
+      'coin_ids?: string;',
+      "contract_type?: 'perpetual' | 'futures';",
+      'exchange_ids?: string;',
+      "order?: 'open_interest_desc' | 'open_interest_asc' | 'volume_desc' | 'volume_asc';",
+      'page?: number;',
+      'per_page?: number;',
+      'rwa_ids?: string;',
+    ],
     response:
-      '{ basis: number; contract_type: string; expired_at: number; funding_rate: number; index: number; index_id: string; last_traded_at: number; market: string; open_interest: number; price: string; price_percentage_change_24h: number; spread: number; symbol: string; volume_24h: number; }[]',
+      '{ basis: number; coin_id: string; contract_type: string; exchange_id: string; expired_at: number; funding_rate: number; index: number; index_id: string; last_traded_at: number; market: string; open_interest: number; price: string; price_percentage_change_24h: number; rwa_id: string; spread: number; symbol: string; volume_24h: number; }[]',
     markdown:
-      "## get\n\n`client.derivatives.get(): { basis: number; contract_type: string; expired_at: number; funding_rate: number; index: number; index_id: string; last_traded_at: number; market: string; open_interest: number; price: string; price_percentage_change_24h: number; spread: number; symbol: string; volume_24h: number; }[]`\n\n**get** `/derivatives`\n\nTo query all the tickers from derivatives exchanges on CoinGecko\n\n### Returns\n\n- `{ basis: number; contract_type: string; expired_at: number; funding_rate: number; index: number; index_id: string; last_traded_at: number; market: string; open_interest: number; price: string; price_percentage_change_24h: number; spread: number; symbol: string; volume_24h: number; }[]`\n\n### Example\n\n```typescript\nimport Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko();\n\nconst derivatives = await client.derivatives.get();\n\nconsole.log(derivatives);\n```",
+      "## get\n\n`client.derivatives.get(coin_ids?: string, contract_type?: 'perpetual' | 'futures', exchange_ids?: string, order?: 'open_interest_desc' | 'open_interest_asc' | 'volume_desc' | 'volume_asc', page?: number, per_page?: number, rwa_ids?: string): { basis: number; coin_id: string; contract_type: string; exchange_id: string; expired_at: number; funding_rate: number; index: number; index_id: string; last_traded_at: number; market: string; open_interest: number; price: string; price_percentage_change_24h: number; rwa_id: string; spread: number; symbol: string; volume_24h: number; }[]`\n\n**get** `/derivatives`\n\nTo query all the tickers from derivatives exchanges on CoinGecko\n\n### Parameters\n\n- `coin_ids?: string`\n  Coins' IDs, comma-separated if querying more than 1 coin. \n*refers to [`/coins/list`](/reference/coins-list)\n\n- `contract_type?: 'perpetual' | 'futures'`\n  Filter by contract type.\n\n- `exchange_ids?: string`\n  Derivatives exchanges' IDs, comma-separated if querying more than 1 exchange. \n*refers to [`/derivatives/exchanges/list`](/reference/derivatives-exchanges-list)\n\n- `order?: 'open_interest_desc' | 'open_interest_asc' | 'volume_desc' | 'volume_asc'`\n  Sort result by field.\n\n- `page?: number`\n  Page through results. \nDefault: 1\n\n- `per_page?: number`\n  Total results per page. \nDefault: 100 \nValid values: 1...250\n\n- `rwa_ids?: string`\n  RWAs' IDs, comma-separated if querying more than 1 RWA. \n*refers to [`/rwas/list`](/reference/rwas-list)\n\n### Returns\n\n- `{ basis: number; coin_id: string; contract_type: string; exchange_id: string; expired_at: number; funding_rate: number; index: number; index_id: string; last_traded_at: number; market: string; open_interest: number; price: string; price_percentage_change_24h: number; rwa_id: string; spread: number; symbol: string; volume_24h: number; }[]`\n\n### Example\n\n```typescript\nimport Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko();\n\nconst derivatives = await client.derivatives.get();\n\nconsole.log(derivatives);\n```",
     perLanguage: {
       typescript: {
         method: 'client.derivatives.get',
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst derivatives = await client.derivatives.get();\n\nconsole.log(derivatives);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/derivatives \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'derivatives.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nderivatives = client.derivatives.get()\nprint(derivatives)',
       },
+    },
+  },
+  {
+    name: 'get_liquidation_heatmap',
+    endpoint: '/derivatives/liquidation_heatmap',
+    httpMethod: 'get',
+    summary: 'Derivatives Liquidation Heatmap',
+    description:
+      'To query the estimated liquidation heatmap of a USDT perpetual contract, based on its price and open interest',
+    stainlessPath: '(resource) derivatives > (method) get_liquidation_heatmap',
+    qualified: 'client.derivatives.getLiquidationHeatmap',
+    params: [
+      "coin_id: 'bitcoin' | 'ethereum' | 'solana' | 'binancecoin' | 'ripple';",
+      "exchange_id: 'binance_futures' | 'bybit' | 'gate_futures';",
+      "duration?: '12h' | '24h' | '3d' | '7d' | '30d';",
+      "model?: 'a' | 'b';",
+    ],
+    response:
+      "{ candles: number[][]; coin_id: string; duration: '12h' | '24h' | '3d' | '7d' | '30d'; exchange_id: string; interval_ms: number; model: 'a' | 'b'; price_levels: number[]; runs: number[][]; updated_at: number; }",
+    markdown:
+      "## get_liquidation_heatmap\n\n`client.derivatives.getLiquidationHeatmap(coin_id: 'bitcoin' | 'ethereum' | 'solana' | 'binancecoin' | 'ripple', exchange_id: 'binance_futures' | 'bybit' | 'gate_futures', duration?: '12h' | '24h' | '3d' | '7d' | '30d', model?: 'a' | 'b'): { candles: number[][]; coin_id: string; duration: '12h' | '24h' | '3d' | '7d' | '30d'; exchange_id: string; interval_ms: number; model: 'a' | 'b'; price_levels: number[]; runs: number[][]; updated_at: number; }`\n\n**get** `/derivatives/liquidation_heatmap`\n\nTo query the estimated liquidation heatmap of a USDT perpetual contract, based on its price and open interest\n\n### Parameters\n\n- `coin_id: 'bitcoin' | 'ethereum' | 'solana' | 'binancecoin' | 'ripple'`\n  Coin ID.\n\n- `exchange_id: 'binance_futures' | 'bybit' | 'gate_futures'`\n  Derivatives exchange ID.\n\n- `duration?: '12h' | '24h' | '3d' | '7d' | '30d'`\n  Time range. \nDefault: 24h\n\n- `model?: 'a' | 'b'`\n  Liquidation model. \nDefault: a\n\n### Returns\n\n- `{ candles: number[][]; coin_id: string; duration: '12h' | '24h' | '3d' | '7d' | '30d'; exchange_id: string; interval_ms: number; model: 'a' | 'b'; price_levels: number[]; runs: number[][]; updated_at: number; }`\n\n  - `candles: number[][]`\n  - `coin_id: string`\n  - `duration: '12h' | '24h' | '3d' | '7d' | '30d'`\n  - `exchange_id: string`\n  - `interval_ms: number`\n  - `model: 'a' | 'b'`\n  - `price_levels: number[]`\n  - `runs: number[][]`\n  - `updated_at: number`\n\n### Example\n\n```typescript\nimport Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko();\n\nconst response = await client.derivatives.getLiquidationHeatmap({ coin_id: 'bitcoin', exchange_id: 'binance_futures' });\n\nconsole.log(response);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.derivatives.getLiquidationHeatmap',
+        example:
+          "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.derivatives.getLiquidationHeatmap({\n  coin_id: 'bitcoin',\n  exchange_id: 'binance_futures',\n});\n\nconsole.log(response.coin_id);",
+      },
       http: {
         example:
-          'curl https://pro-api.coingecko.com/api/v3/derivatives \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+          'curl https://pro-api.coingecko.com/api/v3/derivatives/liquidation_heatmap \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
+      python: {
+        method: 'derivatives.get_liquidation_heatmap',
+        example:
+          'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.derivatives.get_liquidation_heatmap(\n    coin_id="bitcoin",\n    exchange_id="binance_futures",\n)\nprint(response.coin_id)',
+      },
+    },
+  },
+  {
+    name: 'get_liquidation_map',
+    endpoint: '/derivatives/liquidation_map',
+    httpMethod: 'get',
+    summary: 'Derivatives Liquidation Levels',
+    description:
+      'To query the estimated liquidation levels still open on a USDT perpetual contract, by price, side and leverage',
+    stainlessPath: '(resource) derivatives > (method) get_liquidation_map',
+    qualified: 'client.derivatives.getLiquidationMap',
+    params: [
+      "coin_id: 'bitcoin' | 'ethereum' | 'solana' | 'binancecoin' | 'ripple';",
+      "exchange_id: 'binance_futures' | 'bybit' | 'gate_futures';",
+      "duration?: '12h' | '24h' | '3d' | '7d' | '30d';",
+      "model?: 'a' | 'b';",
+    ],
+    response:
+      "{ coin_id: string; current_price: number; duration: '12h' | '24h' | '3d' | '7d' | '30d'; exchange_id: string; levels: { leverage: number; price: number; side: 'long' | 'short'; value: number; }[]; model: 'a' | 'b'; updated_at: number; }",
+    markdown:
+      "## get_liquidation_map\n\n`client.derivatives.getLiquidationMap(coin_id: 'bitcoin' | 'ethereum' | 'solana' | 'binancecoin' | 'ripple', exchange_id: 'binance_futures' | 'bybit' | 'gate_futures', duration?: '12h' | '24h' | '3d' | '7d' | '30d', model?: 'a' | 'b'): { coin_id: string; current_price: number; duration: '12h' | '24h' | '3d' | '7d' | '30d'; exchange_id: string; levels: object[]; model: 'a' | 'b'; updated_at: number; }`\n\n**get** `/derivatives/liquidation_map`\n\nTo query the estimated liquidation levels still open on a USDT perpetual contract, by price, side and leverage\n\n### Parameters\n\n- `coin_id: 'bitcoin' | 'ethereum' | 'solana' | 'binancecoin' | 'ripple'`\n  Coin ID.\n\n- `exchange_id: 'binance_futures' | 'bybit' | 'gate_futures'`\n  Derivatives exchange ID.\n\n- `duration?: '12h' | '24h' | '3d' | '7d' | '30d'`\n  Time range. \nDefault: 24h\n\n- `model?: 'a' | 'b'`\n  Liquidation model. \nDefault: a\n\n### Returns\n\n- `{ coin_id: string; current_price: number; duration: '12h' | '24h' | '3d' | '7d' | '30d'; exchange_id: string; levels: { leverage: number; price: number; side: 'long' | 'short'; value: number; }[]; model: 'a' | 'b'; updated_at: number; }`\n\n  - `coin_id: string`\n  - `current_price: number`\n  - `duration: '12h' | '24h' | '3d' | '7d' | '30d'`\n  - `exchange_id: string`\n  - `levels: { leverage: number; price: number; side: 'long' | 'short'; value: number; }[]`\n  - `model: 'a' | 'b'`\n  - `updated_at: number`\n\n### Example\n\n```typescript\nimport Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko();\n\nconst response = await client.derivatives.getLiquidationMap({ coin_id: 'bitcoin', exchange_id: 'binance_futures' });\n\nconsole.log(response);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.derivatives.getLiquidationMap',
+        example:
+          "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.derivatives.getLiquidationMap({\n  coin_id: 'bitcoin',\n  exchange_id: 'binance_futures',\n});\n\nconsole.log(response.coin_id);",
+      },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/derivatives/liquidation_map \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
+      python: {
+        method: 'derivatives.get_liquidation_map',
+        example:
+          'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.derivatives.get_liquidation_map(\n    coin_id="bitcoin",\n    exchange_id="binance_futures",\n)\nprint(response.coin_id)',
       },
     },
   },
@@ -835,14 +972,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst exchanges = await client.derivatives.exchanges.get();\n\nconsole.log(exchanges);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/derivatives/exchanges \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'derivatives.exchanges.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nexchanges = client.derivatives.exchanges.get()\nprint(exchanges)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/derivatives/exchanges \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -857,23 +994,23 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     qualified: 'client.derivatives.exchanges.getID',
     params: ['id: string;', "include_tickers?: 'all' | 'unexpired';"],
     response:
-      '{ country: string; description: string; image: string; name: string; number_of_futures_pairs: number; number_of_perpetual_pairs: number; open_interest_btc: number; trade_volume_24h_btc: string; url: string; year_established: number; tickers?: { base: string; bid_ask_spread: number; coin_id: string; contract_type: string; converted_last: { btc?: string; eth?: string; usd?: string; }; converted_volume: { btc?: string; eth?: string; usd?: string; }; expired_at: number; funding_rate: number; h24_percentage_change: number; h24_volume: number; index: number; index_basis_percentage: number; last: number; last_traded: number; open_interest_usd: number; symbol: string; target: string; target_coin_id: string; trade_url: string; }[]; }',
+      '{ country: string; description: string; image: string; name: string; number_of_futures_pairs: number; number_of_perpetual_pairs: number; open_interest_btc: number; trade_volume_24h_btc: string; url: string; year_established: number; tickers?: { base: string; bid_ask_spread: number; coin_id: string; contract_type: string; converted_last: { btc?: string; eth?: string; usd?: string; }; converted_volume: { btc?: string; eth?: string; usd?: string; }; expired_at: number; funding_rate: number; h24_percentage_change: number; h24_volume: number; index: number; index_basis_percentage: number; last: number; last_traded: number; open_interest_usd: number; rwa_id: string; symbol: string; target: string; target_coin_id: string; trade_url: string; }[]; }',
     markdown:
-      "## get_id\n\n`client.derivatives.exchanges.getID(id: string, include_tickers?: 'all' | 'unexpired'): { country: string; description: string; image: string; name: string; number_of_futures_pairs: number; number_of_perpetual_pairs: number; open_interest_btc: number; trade_volume_24h_btc: string; url: string; year_established: number; tickers?: object[]; }`\n\n**get** `/derivatives/exchanges/{id}`\n\nTo query the derivatives exchange's related data (name, open interest, trade volume, ...) based on the exchange's ID\n\n### Parameters\n\n- `id: string`\n\n- `include_tickers?: 'all' | 'unexpired'`\n  Include tickers data. \nDefault: tickers data is not included.\n\n### Returns\n\n- `{ country: string; description: string; image: string; name: string; number_of_futures_pairs: number; number_of_perpetual_pairs: number; open_interest_btc: number; trade_volume_24h_btc: string; url: string; year_established: number; tickers?: { base: string; bid_ask_spread: number; coin_id: string; contract_type: string; converted_last: { btc?: string; eth?: string; usd?: string; }; converted_volume: { btc?: string; eth?: string; usd?: string; }; expired_at: number; funding_rate: number; h24_percentage_change: number; h24_volume: number; index: number; index_basis_percentage: number; last: number; last_traded: number; open_interest_usd: number; symbol: string; target: string; target_coin_id: string; trade_url: string; }[]; }`\n\n  - `country: string`\n  - `description: string`\n  - `image: string`\n  - `name: string`\n  - `number_of_futures_pairs: number`\n  - `number_of_perpetual_pairs: number`\n  - `open_interest_btc: number`\n  - `trade_volume_24h_btc: string`\n  - `url: string`\n  - `year_established: number`\n  - `tickers?: { base: string; bid_ask_spread: number; coin_id: string; contract_type: string; converted_last: { btc?: string; eth?: string; usd?: string; }; converted_volume: { btc?: string; eth?: string; usd?: string; }; expired_at: number; funding_rate: number; h24_percentage_change: number; h24_volume: number; index: number; index_basis_percentage: number; last: number; last_traded: number; open_interest_usd: number; symbol: string; target: string; target_coin_id: string; trade_url: string; }[]`\n\n### Example\n\n```typescript\nimport Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko();\n\nconst response = await client.derivatives.exchanges.getID('id');\n\nconsole.log(response);\n```",
+      "## get_id\n\n`client.derivatives.exchanges.getID(id: string, include_tickers?: 'all' | 'unexpired'): { country: string; description: string; image: string; name: string; number_of_futures_pairs: number; number_of_perpetual_pairs: number; open_interest_btc: number; trade_volume_24h_btc: string; url: string; year_established: number; tickers?: object[]; }`\n\n**get** `/derivatives/exchanges/{id}`\n\nTo query the derivatives exchange's related data (name, open interest, trade volume, ...) based on the exchange's ID\n\n### Parameters\n\n- `id: string`\n\n- `include_tickers?: 'all' | 'unexpired'`\n  Include tickers data. \nDefault: tickers data is not included.\n\n### Returns\n\n- `{ country: string; description: string; image: string; name: string; number_of_futures_pairs: number; number_of_perpetual_pairs: number; open_interest_btc: number; trade_volume_24h_btc: string; url: string; year_established: number; tickers?: { base: string; bid_ask_spread: number; coin_id: string; contract_type: string; converted_last: { btc?: string; eth?: string; usd?: string; }; converted_volume: { btc?: string; eth?: string; usd?: string; }; expired_at: number; funding_rate: number; h24_percentage_change: number; h24_volume: number; index: number; index_basis_percentage: number; last: number; last_traded: number; open_interest_usd: number; rwa_id: string; symbol: string; target: string; target_coin_id: string; trade_url: string; }[]; }`\n\n  - `country: string`\n  - `description: string`\n  - `image: string`\n  - `name: string`\n  - `number_of_futures_pairs: number`\n  - `number_of_perpetual_pairs: number`\n  - `open_interest_btc: number`\n  - `trade_volume_24h_btc: string`\n  - `url: string`\n  - `year_established: number`\n  - `tickers?: { base: string; bid_ask_spread: number; coin_id: string; contract_type: string; converted_last: { btc?: string; eth?: string; usd?: string; }; converted_volume: { btc?: string; eth?: string; usd?: string; }; expired_at: number; funding_rate: number; h24_percentage_change: number; h24_volume: number; index: number; index_basis_percentage: number; last: number; last_traded: number; open_interest_usd: number; rwa_id: string; symbol: string; target: string; target_coin_id: string; trade_url: string; }[]`\n\n### Example\n\n```typescript\nimport Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko();\n\nconst response = await client.derivatives.exchanges.getID('id');\n\nconsole.log(response);\n```",
     perLanguage: {
       typescript: {
         method: 'client.derivatives.exchanges.getID',
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.derivatives.exchanges.getID('id');\n\nconsole.log(response.country);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/derivatives/exchanges/$ID \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'derivatives.exchanges.get_id',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.derivatives.exchanges.get_id(\n    id="id",\n)\nprint(response.country)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/derivatives/exchanges/$ID \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -894,14 +1031,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.derivatives.exchanges.getList();\n\nconsole.log(response);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/derivatives/exchanges/list \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'derivatives.exchanges.get_list',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.derivatives.exchanges.get_list()\nprint(response)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/derivatives/exchanges/list \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -932,14 +1069,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst underlyings = await client.derivatives.underlyings.get();\n\nconsole.log(underlyings);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/derivatives/underlyings \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'derivatives.underlyings.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nunderlyings = client.derivatives.underlyings.get()\nprint(underlyings)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/derivatives/underlyings \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -962,14 +1099,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.derivatives.underlyings.getList();\n\nconsole.log(response);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/derivatives/underlyings/list \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'derivatives.underlyings.get_list',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.derivatives.underlyings.get_list()\nprint(response)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/derivatives/underlyings/list \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -992,14 +1129,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.entities.getList();\n\nconsole.log(response);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/entities/list \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'entities.get_list',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.entities.get_list()\nprint(response)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/entities/list \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1020,14 +1157,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst exchangeRate = await client.exchangeRates.get();\n\nconsole.log(exchangeRate.rates);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/exchange_rates \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'exchange_rates.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nexchange_rate = client.exchange_rates.get()\nprint(exchange_rate.rates)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/exchange_rates \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1051,14 +1188,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst exchanges = await client.exchanges.get();\n\nconsole.log(exchanges);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/exchanges \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'exchanges.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nexchanges = client.exchanges.get()\nprint(exchanges)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/exchanges \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1080,14 +1217,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.exchanges.getList();\n\nconsole.log(response);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/exchanges/list \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'exchanges.get_list',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.exchanges.get_list()\nprint(response)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/exchanges/list \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1111,14 +1248,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.exchanges.getID('id');\n\nconsole.log(response.alert_notice);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/exchanges/$ID \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'exchanges.get_id',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.exchanges.get_id(\n    id="id",\n)\nprint(response.alert_notice)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/exchanges/$ID \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1149,14 +1286,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst ticker = await client.exchanges.tickers.get('id');\n\nconsole.log(ticker.name);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/exchanges/$ID/tickers \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'exchanges.tickers.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nticker = client.exchanges.tickers.get(\n    id="id",\n)\nprint(ticker.name)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/exchanges/$ID/tickers \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1179,14 +1316,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst volumeCharts = await client.exchanges.volumeChart.get('id', { days: '1' });\n\nconsole.log(volumeCharts);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/exchanges/$ID/volume_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'exchanges.volume_chart.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nvolume_charts = client.exchanges.volume_chart.get(\n    id="id",\n    days="1",\n)\nprint(volume_charts)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/exchanges/$ID/volume_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1209,14 +1346,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.exchanges.volumeChart.getRange('id', { from: 0, to: 0 });\n\nconsole.log(response);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/exchanges/$ID/volume_chart/range \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'exchanges.volume_chart.get_range',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.exchanges.volume_chart.get_range(\n    id="id",\n    from_=0,\n    to=0,\n)\nprint(response)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/exchanges/$ID/volume_chart/range \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1239,14 +1376,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst global = await client.global.get();\n\nconsole.log(global.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/global \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'global_.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nglobal_ = client.global_.get()\nprint(global_.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/global \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1268,14 +1405,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.global.getFearAndGreedChart({ days: '1' });\n\nconsole.log(response.fear_and_greed);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/global/fear_and_greed_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'global_.get_fear_and_greed_chart',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.global_.get_fear_and_greed_chart(\n    days="1",\n)\nprint(response.fear_and_greed)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/global/fear_and_greed_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1298,14 +1435,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst decentralizedFinanceDefi = await client.global.decentralizedFinanceDefi.get();\n\nconsole.log(decentralizedFinanceDefi.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/global/decentralized_finance_defi \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'global_.decentralized_finance_defi.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ndecentralized_finance_defi = client.global_.decentralized_finance_defi.get()\nprint(decentralized_finance_defi.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/global/decentralized_finance_defi \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1327,14 +1464,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst marketCapChart = await client.global.marketCapChart.get({ days: '1' });\n\nconsole.log(marketCapChart.market_cap_chart);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/global/market_cap_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'global_.market_cap_chart.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nmarket_cap_chart = client.global_.market_cap_chart.get(\n    days="1",\n)\nprint(market_cap_chart.market_cap_chart)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/global/market_cap_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1356,14 +1493,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst insights = await client.insights.get();\n\nconsole.log(insights);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/insights \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'insights.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ninsights = client.insights.get()\nprint(insights)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/insights \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1386,14 +1523,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst key = await client.key.get();\n\nconsole.log(key.api_key_current_total_monthly_calls);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/key \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'key.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nkey = client.key.get()\nprint(key.api_key_current_total_monthly_calls)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/key \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1422,14 +1559,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst news = await client.news.get();\n\nconsole.log(news);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/news \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'news.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nnews = client.news.get()\nprint(news)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/news \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1453,14 +1590,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.nfts.getList();\n\nconsole.log(response);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/nfts/list \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'nfts.get_list',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.nfts.get_list()\nprint(response)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/nfts/list \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1484,14 +1621,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.nfts.getID('id');\n\nconsole.log(response.id);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/nfts/$ID \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'nfts.get_id',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.nfts.get_id(\n    "id",\n)\nprint(response.id)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/nfts/$ID \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1515,14 +1652,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.nfts.getMarkets();\n\nconsole.log(response);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/nfts/markets \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'nfts.get_markets',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.nfts.get_markets()\nprint(response)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/nfts/markets \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1546,14 +1683,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.nfts.contract.getContractAddress('contract_address', {\n  asset_platform_id: 'asset_platform_id',\n});\n\nconsole.log(response.id);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/nfts/$ASSET_PLATFORM_ID/contract/$CONTRACT_ADDRESS \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'nfts.contract.get_contract_address',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.nfts.contract.get_contract_address(\n    contract_address="contract_address",\n    asset_platform_id="asset_platform_id",\n)\nprint(response.id)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/nfts/$ASSET_PLATFORM_ID/contract/$CONTRACT_ADDRESS \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1577,14 +1714,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst marketChart = await client.nfts.contract.marketChart.get('contract_address', {\n  asset_platform_id: 'asset_platform_id',\n  days: 'days',\n});\n\nconsole.log(marketChart.floor_price_native);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/nfts/$ASSET_PLATFORM_ID/contract/$CONTRACT_ADDRESS/market_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'nfts.contract.market_chart.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nmarket_chart = client.nfts.contract.market_chart.get(\n    contract_address="contract_address",\n    asset_platform_id="asset_platform_id",\n    days="days",\n)\nprint(market_chart.floor_price_native)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/nfts/$ASSET_PLATFORM_ID/contract/$CONTRACT_ADDRESS/market_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1608,14 +1745,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst marketChart = await client.nfts.marketChart.get('id', { days: 'days' });\n\nconsole.log(marketChart.floor_price_native);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/nfts/$ID/market_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'nfts.market_chart.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nmarket_chart = client.nfts.market_chart.get(\n    id="id",\n    days="days",\n)\nprint(market_chart.floor_price_native)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/nfts/$ID/market_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1639,14 +1776,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst ticker = await client.nfts.tickers.get('id');\n\nconsole.log(ticker.tickers);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/nfts/$ID/tickers \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'nfts.tickers.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nticker = client.nfts.tickers.get(\n    "id",\n)\nprint(ticker.tickers)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/nfts/$ID/tickers \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1669,14 +1806,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst category = await client.onchain.categories.get();\n\nconsole.log(category.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/categories \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.categories.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ncategory = client.onchain.categories.get()\nprint(category.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/categories \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1699,14 +1836,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.onchain.categories.getPools('category_id');\n\nconsole.log(response.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/categories/$CATEGORY_ID/pools \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.categories.get_pools',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.onchain.categories.get_pools(\n    category_id="category_id",\n)\nprint(response.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/categories/$CATEGORY_ID/pools \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1729,14 +1866,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst network = await client.onchain.networks.get();\n\nconsole.log(network.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nnetwork = client.onchain.networks.get()\nprint(network.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1766,14 +1903,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.onchain.networks.dexes.getPools('dex', { network: 'network' });\n\nconsole.log(response.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/dexes/$DEX/pools \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.dexes.get_pools',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.onchain.networks.dexes.get_pools(\n    dex="dex",\n    network="network",\n)\nprint(response.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/dexes/$DEX/pools \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1796,14 +1933,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst dex = await client.onchain.networks.dexes.get('network');\n\nconsole.log(dex.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/dexes \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.dexes.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ndex = client.onchain.networks.dexes.get(\n    network="network",\n)\nprint(dex.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/dexes \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1826,14 +1963,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst newPool = await client.onchain.networks.newPools.get();\n\nconsole.log(newPool.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/new_pools \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.new_pools.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nnew_pool = client.onchain.networks.new_pools.get()\nprint(new_pool.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/new_pools \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1861,14 +1998,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.onchain.networks.newPools.getNetwork('network');\n\nconsole.log(response.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/new_pools \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.new_pools.get_network',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.onchain.networks.new_pools.get_network(\n    network="network",\n)\nprint(response.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/new_pools \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1897,14 +2034,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.onchain.networks.pools.getAddress('address', { network: 'network' });\n\nconsole.log(response.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/pools/$ADDRESS \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.pools.get_address',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.onchain.networks.pools.get_address(\n    address="address",\n    network="network",\n)\nprint(response.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/pools/$ADDRESS \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1933,14 +2070,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst pool = await client.onchain.networks.pools.get('network');\n\nconsole.log(pool.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/pools \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.pools.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\npool = client.onchain.networks.pools.get(\n    network="network",\n)\nprint(pool.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/pools \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -1964,14 +2101,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst info = await client.onchain.networks.pools.info.get('pool_address', { network: 'network' });\n\nconsole.log(info.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/pools/$POOL_ADDRESS/info \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.pools.info.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ninfo = client.onchain.networks.pools.info.get(\n    pool_address="pool_address",\n    network="network",\n)\nprint(info.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/pools/$POOL_ADDRESS/info \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2001,14 +2138,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst liquidityEvent = await client.onchain.networks.pools.liquidityEvents.get('pool_address', {\n  network: 'network',\n});\n\nconsole.log(liquidityEvent.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/pools/$POOL_ADDRESS/liquidity_events \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.pools.liquidity_events.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nliquidity_event = client.onchain.networks.pools.liquidity_events.get(\n    pool_address="pool_address",\n    network="network",\n)\nprint(liquidity_event.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/pools/$POOL_ADDRESS/liquidity_events \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2037,14 +2174,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.onchain.networks.pools.multi.getAddresses('addresses', {\n  network: 'network',\n});\n\nconsole.log(response.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/pools/multi/$ADDRESSES \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.pools.multi.get_addresses',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.onchain.networks.pools.multi.get_addresses(\n    addresses="addresses",\n    network="network",\n)\nprint(response.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/pools/multi/$ADDRESSES \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2078,14 +2215,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.onchain.networks.pools.ohlcv.getTimeframe('day', {\n  network: 'network',\n  pool_address: 'pool_address',\n});\n\nconsole.log(response.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/pools/$POOL_ADDRESS/ohlcv/$TIMEFRAME \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.pools.ohlcv.get_timeframe',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.onchain.networks.pools.ohlcv.get_timeframe(\n    timeframe="day",\n    network="network",\n    pool_address="pool_address",\n)\nprint(response.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/pools/$POOL_ADDRESS/ohlcv/$TIMEFRAME \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2117,14 +2254,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst trade = await client.onchain.networks.pools.trades.get('pool_address', {\n  network: 'network',\n});\n\nconsole.log(trade.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/pools/$POOL_ADDRESS/trades \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.pools.trades.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ntrade = client.onchain.networks.pools.trades.get(\n    pool_address="pool_address",\n    network="network",\n)\nprint(trade.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/pools/$POOL_ADDRESS/trades \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2157,14 +2294,45 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.onchain.networks.pools.trades.getRange('pool_address', {\n  network: 'network',\n  from: 'from',\n  to: 'to',\n});\n\nconsole.log(response.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/pools/$POOL_ADDRESS/trades/range \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.pools.trades.get_range',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.onchain.networks.pools.trades.get_range(\n    pool_address="pool_address",\n    network="network",\n    from_="from",\n    to="to",\n)\nprint(response.data)',
       },
+    },
+  },
+  {
+    name: 'get',
+    endpoint: '/onchain/networks/{network}/stats_chart',
+    httpMethod: 'get',
+    summary: 'DEX Stats Chart by Network',
+    description:
+      'To get the daily DEX volume, transactions, unique traders and active DEX count based on the provided network',
+    stainlessPath: '(resource) onchain.networks.stats_chart > (method) get',
+    qualified: 'client.onchain.networks.statsChart.get',
+    params: ['network: string;', 'days?: number;', "interval?: 'daily';"],
+    response:
+      '{ data: { id: string; attributes: { buckets: object[]; last_updated_at: string; }; type: string; }; }',
+    markdown:
+      "## get\n\n`client.onchain.networks.statsChart.get(network: string, days?: number, interval?: 'daily'): { data: object; }`\n\n**get** `/onchain/networks/{network}/stats_chart`\n\nTo get the daily DEX volume, transactions, unique traders and active DEX count based on the provided network\n\n### Parameters\n\n- `network: string`\n\n- `days?: number`\n  Data up to number of days ago, including today. \nDefault value: 30 \nValid values: 1...365\n\n- `interval?: 'daily'`\n  Data interval. \nDefault value: daily\n\n### Returns\n\n- `{ data: { id: string; attributes: { buckets: object[]; last_updated_at: string; }; type: string; }; }`\n\n  - `data: { id: string; attributes: { buckets: { active_dexes_count: number; timestamp: string; tx_count: number; unique_traders: number; volume_usd: string; }[]; last_updated_at: string; }; type: string; }`\n\n### Example\n\n```typescript\nimport Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko();\n\nconst statsChart = await client.onchain.networks.statsChart.get('network');\n\nconsole.log(statsChart);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.onchain.networks.statsChart.get',
+        example:
+          "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst statsChart = await client.onchain.networks.statsChart.get('network');\n\nconsole.log(statsChart.data);",
+      },
       http: {
         example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/pools/$POOL_ADDRESS/trades/range \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/stats_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
+      python: {
+        method: 'onchain.networks.stats_chart.get',
+        example:
+          'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nstats_chart = client.onchain.networks.stats_chart.get(\n    network="network",\n)\nprint(stats_chart.data)',
       },
     },
   },
@@ -2186,21 +2354,21 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     response:
       '{ data: { id: string; attributes: object; relationships: object; type: string; }; included?: { id?: string; attributes?: { address?: string; base_token_balance?: string; base_token_liquidity_usd?: string; base_token_price_native_currency?: string; base_token_price_quote_token?: string; base_token_price_usd?: string; fdv_usd?: string; last_trade_timestamp?: string; market_cap_usd?: string; name?: string; pool_created_at?: string; price_change_percentage?: object; quote_token_balance?: string; quote_token_liquidity_usd?: string; quote_token_price_base_token?: string; quote_token_price_native_currency?: string; quote_token_price_usd?: string; reserve_in_usd?: string; token_price_usd?: string; transactions?: object; volume_usd?: object; }; relationships?: { base_token?: object; dex?: object; quote_token?: object; }; type?: string; }[]; }',
     markdown:
-      "## get_address\n\n`client.onchain.networks.tokens.getAddress(network: string, address: string, include?: 'top_pools', include_composition?: boolean, include_inactive_source?: boolean): { data: token_item; included?: object[]; }`\n\n**get** `/onchain/networks/{network}/tokens/{address}`\n\nTo query specific token data based on the provided token contract address on a network\n\n### Parameters\n\n- `network: string`\n\n- `address: string`\n\n- `include?: 'top_pools'`\n  Attributes to include.\n\n- `include_composition?: boolean`\n  Include pool composition. \nDefault: `false`\n\n- `include_inactive_source?: boolean`\n  Include token data from inactive pools using the most recent swap. \nDefault: `false`\n\n### Returns\n\n- `{ data: { id: string; attributes: object; relationships: object; type: string; }; included?: { id?: string; attributes?: { address?: string; base_token_balance?: string; base_token_liquidity_usd?: string; base_token_price_native_currency?: string; base_token_price_quote_token?: string; base_token_price_usd?: string; fdv_usd?: string; last_trade_timestamp?: string; market_cap_usd?: string; name?: string; pool_created_at?: string; price_change_percentage?: object; quote_token_balance?: string; quote_token_liquidity_usd?: string; quote_token_price_base_token?: string; quote_token_price_native_currency?: string; quote_token_price_usd?: string; reserve_in_usd?: string; token_price_usd?: string; transactions?: object; volume_usd?: object; }; relationships?: { base_token?: object; dex?: object; quote_token?: object; }; type?: string; }[]; }`\n\n  - `data: { id: string; attributes: { address: string; coingecko_coin_id: string; decimals: number; fdv_usd: string; image_url: string; market_cap_usd: string; name: string; normalized_total_supply: string; price_usd: string; symbol: string; total_reserve_in_usd: string; total_supply: string; volume_usd: { h24?: string; }; last_trade_timestamp?: string; launchpad_details?: { completed?: boolean; completed_at?: string; graduation_percentage?: number; migrated_destination_pool_address?: string; }; }; relationships: { top_pools?: { data?: object[]; }; }; type: string; }`\n  - `included?: { id?: string; attributes?: { address?: string; base_token_balance?: string; base_token_liquidity_usd?: string; base_token_price_native_currency?: string; base_token_price_quote_token?: string; base_token_price_usd?: string; fdv_usd?: string; last_trade_timestamp?: string; market_cap_usd?: string; name?: string; pool_created_at?: string; price_change_percentage?: { h1?: string; h24?: string; h6?: string; m15?: string; m30?: string; m5?: string; }; quote_token_balance?: string; quote_token_liquidity_usd?: string; quote_token_price_base_token?: string; quote_token_price_native_currency?: string; quote_token_price_usd?: string; reserve_in_usd?: string; token_price_usd?: string; transactions?: { h1?: { buyers?: number; buys?: number; sellers?: number; sells?: number; }; h24?: { buyers?: number; buys?: number; sellers?: number; sells?: number; }; h6?: { buyers?: number; buys?: number; sellers?: number; sells?: number; }; m15?: { buyers?: number; buys?: number; sellers?: number; sells?: number; }; m30?: { buyers?: number; buys?: number; sellers?: number; sells?: number; }; m5?: { buyers?: number; buys?: number; sellers?: number; sells?: number; }; }; volume_usd?: { h1?: string; h24?: string; h6?: string; m15?: string; m30?: string; m5?: string; }; }; relationships?: { base_token?: { data?: { id?: string; type?: string; }; }; dex?: { data?: { id?: string; type?: string; }; }; quote_token?: { data?: { id?: string; type?: string; }; }; }; type?: string; }[]`\n\n### Example\n\n```typescript\nimport Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko();\n\nconst response = await client.onchain.networks.tokens.getAddress('address', { network: 'network' });\n\nconsole.log(response);\n```",
+      "## get_address\n\n`client.onchain.networks.tokens.getAddress(network: string, address: string, include?: 'top_pools', include_composition?: boolean, include_inactive_source?: boolean): { data: token_item; included?: object[]; }`\n\n**get** `/onchain/networks/{network}/tokens/{address}`\n\nTo query specific token data based on the provided token contract address on a network\n\n### Parameters\n\n- `network: string`\n\n- `address: string`\n\n- `include?: 'top_pools'`\n  Attributes to include.\n\n- `include_composition?: boolean`\n  Include pool composition. \nDefault: `false`\n\n- `include_inactive_source?: boolean`\n  Include token data from inactive pools using the most recent swap. \nDefault: `false`\n\n### Returns\n\n- `{ data: { id: string; attributes: object; relationships: object; type: string; }; included?: { id?: string; attributes?: { address?: string; base_token_balance?: string; base_token_liquidity_usd?: string; base_token_price_native_currency?: string; base_token_price_quote_token?: string; base_token_price_usd?: string; fdv_usd?: string; last_trade_timestamp?: string; market_cap_usd?: string; name?: string; pool_created_at?: string; price_change_percentage?: object; quote_token_balance?: string; quote_token_liquidity_usd?: string; quote_token_price_base_token?: string; quote_token_price_native_currency?: string; quote_token_price_usd?: string; reserve_in_usd?: string; token_price_usd?: string; transactions?: object; volume_usd?: object; }; relationships?: { base_token?: object; dex?: object; quote_token?: object; }; type?: string; }[]; }`\n\n  - `data: { id: string; attributes: { address: string; coingecko_coin_id: string; decimals: number; fdv_usd: string; image_url: string; market_cap_usd: string; name: string; normalized_total_supply: string; price_usd: string; symbol: string; total_reserve_in_usd: string; total_supply: string; volume_usd: { h24?: string; }; last_trade_timestamp?: string; launchpad_details?: { completed?: boolean; completed_at?: string; graduation_percentage?: number; migrated_destination_pool_address?: string; }; }; relationships: { top_pools?: { data?: object[]; }; }; type: string; }`\n  - `included?: { id?: string; attributes?: { address?: string; base_token_balance?: string; base_token_liquidity_usd?: string; base_token_price_native_currency?: string; base_token_price_quote_token?: string; base_token_price_usd?: string; fdv_usd?: string; last_trade_timestamp?: string; market_cap_usd?: string; name?: string; pool_created_at?: string; price_change_percentage?: { h1?: string; h24?: string; h6?: string; m15?: string; m30?: string; m5?: string; }; quote_token_balance?: string; quote_token_liquidity_usd?: string; quote_token_price_base_token?: string; quote_token_price_native_currency?: string; quote_token_price_usd?: string; reserve_in_usd?: string; token_price_usd?: string; transactions?: { h1?: { buyers?: number; buys?: number; sellers?: number; sells?: number; unique_traders?: number; }; h24?: { buyers?: number; buys?: number; sellers?: number; sells?: number; unique_traders?: number; }; h6?: { buyers?: number; buys?: number; sellers?: number; sells?: number; unique_traders?: number; }; m15?: { buyers?: number; buys?: number; sellers?: number; sells?: number; unique_traders?: number; }; m30?: { buyers?: number; buys?: number; sellers?: number; sells?: number; unique_traders?: number; }; m5?: { buyers?: number; buys?: number; sellers?: number; sells?: number; unique_traders?: number; }; }; volume_usd?: { h1?: string; h24?: string; h6?: string; m15?: string; m30?: string; m5?: string; }; }; relationships?: { base_token?: { data?: { id?: string; type?: string; }; }; dex?: { data?: { id?: string; type?: string; }; }; quote_token?: { data?: { id?: string; type?: string; }; }; }; type?: string; }[]`\n\n### Example\n\n```typescript\nimport Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko();\n\nconst response = await client.onchain.networks.tokens.getAddress('address', { network: 'network' });\n\nconsole.log(response);\n```",
     perLanguage: {
       typescript: {
         method: 'client.onchain.networks.tokens.getAddress',
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.onchain.networks.tokens.getAddress('address', { network: 'network' });\n\nconsole.log(response.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/tokens/$ADDRESS \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.tokens.get_address',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.onchain.networks.tokens.get_address(\n    address="address",\n    network="network",\n)\nprint(response.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/tokens/$ADDRESS \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2224,14 +2392,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst holdersChart = await client.onchain.networks.tokens.holdersChart.get('token_address', {\n  network: 'network',\n});\n\nconsole.log(holdersChart.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/tokens/$TOKEN_ADDRESS/holders_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.tokens.holders_chart.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nholders_chart = client.onchain.networks.tokens.holders_chart.get(\n    token_address="token_address",\n    network="network",\n)\nprint(holders_chart.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/tokens/$TOKEN_ADDRESS/holders_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2255,14 +2423,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst info = await client.onchain.networks.tokens.info.get('address', { network: 'network' });\n\nconsole.log(info.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/tokens/$ADDRESS/info \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.tokens.info.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ninfo = client.onchain.networks.tokens.info.get(\n    address="address",\n    network="network",\n)\nprint(info.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/tokens/$ADDRESS/info \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2284,21 +2452,21 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     response:
       '{ data: { id: string; attributes: object; relationships: object; type: string; }[]; included?: { id?: string; attributes?: { address?: string; base_token_balance?: string; base_token_liquidity_usd?: string; base_token_price_native_currency?: string; base_token_price_quote_token?: string; base_token_price_usd?: string; fdv_usd?: string; last_trade_timestamp?: string; market_cap_usd?: string; name?: string; pool_created_at?: string; price_change_percentage?: object; quote_token_balance?: string; quote_token_liquidity_usd?: string; quote_token_price_base_token?: string; quote_token_price_native_currency?: string; quote_token_price_usd?: string; reserve_in_usd?: string; transactions?: object; volume_usd?: object; }; relationships?: { base_token?: object; dex?: object; quote_token?: object; }; type?: string; }[]; }',
     markdown:
-      "## get_addresses\n\n`client.onchain.networks.tokens.multi.getAddresses(network: string, addresses: string, include?: 'top_pools', include_composition?: boolean, include_inactive_source?: boolean): { data: token_item[]; included?: object[]; }`\n\n**get** `/onchain/networks/{network}/tokens/multi/{addresses}`\n\nTo query multiple tokens data based on the provided token contract addresses on a network\n\n### Parameters\n\n- `network: string`\n\n- `addresses: string`\n\n- `include?: 'top_pools'`\n  Attributes to include.\n\n- `include_composition?: boolean`\n  Include pool composition. \nDefault: `false`\n\n- `include_inactive_source?: boolean`\n  Include tokens from inactive pools using the most recent swap. \nDefault: `false`\n\n### Returns\n\n- `{ data: { id: string; attributes: object; relationships: object; type: string; }[]; included?: { id?: string; attributes?: { address?: string; base_token_balance?: string; base_token_liquidity_usd?: string; base_token_price_native_currency?: string; base_token_price_quote_token?: string; base_token_price_usd?: string; fdv_usd?: string; last_trade_timestamp?: string; market_cap_usd?: string; name?: string; pool_created_at?: string; price_change_percentage?: object; quote_token_balance?: string; quote_token_liquidity_usd?: string; quote_token_price_base_token?: string; quote_token_price_native_currency?: string; quote_token_price_usd?: string; reserve_in_usd?: string; transactions?: object; volume_usd?: object; }; relationships?: { base_token?: object; dex?: object; quote_token?: object; }; type?: string; }[]; }`\n\n  - `data: { id: string; attributes: { address: string; coingecko_coin_id: string; decimals: number; fdv_usd: string; image_url: string; market_cap_usd: string; name: string; normalized_total_supply: string; price_usd: string; symbol: string; total_reserve_in_usd: string; total_supply: string; volume_usd: { h24?: string; }; last_trade_timestamp?: string; launchpad_details?: { completed?: boolean; completed_at?: string; graduation_percentage?: number; migrated_destination_pool_address?: string; }; }; relationships: { top_pools?: { data?: object[]; }; }; type: string; }[]`\n  - `included?: { id?: string; attributes?: { address?: string; base_token_balance?: string; base_token_liquidity_usd?: string; base_token_price_native_currency?: string; base_token_price_quote_token?: string; base_token_price_usd?: string; fdv_usd?: string; last_trade_timestamp?: string; market_cap_usd?: string; name?: string; pool_created_at?: string; price_change_percentage?: { h1?: string; h24?: string; h6?: string; m15?: string; m30?: string; m5?: string; }; quote_token_balance?: string; quote_token_liquidity_usd?: string; quote_token_price_base_token?: string; quote_token_price_native_currency?: string; quote_token_price_usd?: string; reserve_in_usd?: string; transactions?: { h1?: { buyers?: number; buys?: number; sellers?: number; sells?: number; }; h24?: { buyers?: number; buys?: number; sellers?: number; sells?: number; }; h6?: { buyers?: number; buys?: number; sellers?: number; sells?: number; }; m15?: { buyers?: number; buys?: number; sellers?: number; sells?: number; }; m30?: { buyers?: number; buys?: number; sellers?: number; sells?: number; }; m5?: { buyers?: number; buys?: number; sellers?: number; sells?: number; }; }; volume_usd?: { h1?: string; h24?: string; h6?: string; m15?: string; m30?: string; m5?: string; }; }; relationships?: { base_token?: { data?: { id?: string; type?: string; }; }; dex?: { data?: { id?: string; type?: string; }; }; quote_token?: { data?: { id?: string; type?: string; }; }; }; type?: string; }[]`\n\n### Example\n\n```typescript\nimport Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko();\n\nconst response = await client.onchain.networks.tokens.multi.getAddresses('addresses', { network: 'network' });\n\nconsole.log(response);\n```",
+      "## get_addresses\n\n`client.onchain.networks.tokens.multi.getAddresses(network: string, addresses: string, include?: 'top_pools', include_composition?: boolean, include_inactive_source?: boolean): { data: token_item[]; included?: object[]; }`\n\n**get** `/onchain/networks/{network}/tokens/multi/{addresses}`\n\nTo query multiple tokens data based on the provided token contract addresses on a network\n\n### Parameters\n\n- `network: string`\n\n- `addresses: string`\n\n- `include?: 'top_pools'`\n  Attributes to include.\n\n- `include_composition?: boolean`\n  Include pool composition. \nDefault: `false`\n\n- `include_inactive_source?: boolean`\n  Include tokens from inactive pools using the most recent swap. \nDefault: `false`\n\n### Returns\n\n- `{ data: { id: string; attributes: object; relationships: object; type: string; }[]; included?: { id?: string; attributes?: { address?: string; base_token_balance?: string; base_token_liquidity_usd?: string; base_token_price_native_currency?: string; base_token_price_quote_token?: string; base_token_price_usd?: string; fdv_usd?: string; last_trade_timestamp?: string; market_cap_usd?: string; name?: string; pool_created_at?: string; price_change_percentage?: object; quote_token_balance?: string; quote_token_liquidity_usd?: string; quote_token_price_base_token?: string; quote_token_price_native_currency?: string; quote_token_price_usd?: string; reserve_in_usd?: string; transactions?: object; volume_usd?: object; }; relationships?: { base_token?: object; dex?: object; quote_token?: object; }; type?: string; }[]; }`\n\n  - `data: { id: string; attributes: { address: string; coingecko_coin_id: string; decimals: number; fdv_usd: string; image_url: string; market_cap_usd: string; name: string; normalized_total_supply: string; price_usd: string; symbol: string; total_reserve_in_usd: string; total_supply: string; volume_usd: { h24?: string; }; last_trade_timestamp?: string; launchpad_details?: { completed?: boolean; completed_at?: string; graduation_percentage?: number; migrated_destination_pool_address?: string; }; }; relationships: { top_pools?: { data?: object[]; }; }; type: string; }[]`\n  - `included?: { id?: string; attributes?: { address?: string; base_token_balance?: string; base_token_liquidity_usd?: string; base_token_price_native_currency?: string; base_token_price_quote_token?: string; base_token_price_usd?: string; fdv_usd?: string; last_trade_timestamp?: string; market_cap_usd?: string; name?: string; pool_created_at?: string; price_change_percentage?: { h1?: string; h24?: string; h6?: string; m15?: string; m30?: string; m5?: string; }; quote_token_balance?: string; quote_token_liquidity_usd?: string; quote_token_price_base_token?: string; quote_token_price_native_currency?: string; quote_token_price_usd?: string; reserve_in_usd?: string; transactions?: { h1?: { buyers?: number; buys?: number; sellers?: number; sells?: number; unique_traders?: number; }; h24?: { buyers?: number; buys?: number; sellers?: number; sells?: number; unique_traders?: number; }; h6?: { buyers?: number; buys?: number; sellers?: number; sells?: number; unique_traders?: number; }; m15?: { buyers?: number; buys?: number; sellers?: number; sells?: number; unique_traders?: number; }; m30?: { buyers?: number; buys?: number; sellers?: number; sells?: number; unique_traders?: number; }; m5?: { buyers?: number; buys?: number; sellers?: number; sells?: number; unique_traders?: number; }; }; volume_usd?: { h1?: string; h24?: string; h6?: string; m15?: string; m30?: string; m5?: string; }; }; relationships?: { base_token?: { data?: { id?: string; type?: string; }; }; dex?: { data?: { id?: string; type?: string; }; }; quote_token?: { data?: { id?: string; type?: string; }; }; }; type?: string; }[]`\n\n### Example\n\n```typescript\nimport Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko();\n\nconst response = await client.onchain.networks.tokens.multi.getAddresses('addresses', { network: 'network' });\n\nconsole.log(response);\n```",
     perLanguage: {
       typescript: {
         method: 'client.onchain.networks.tokens.multi.getAddresses',
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.onchain.networks.tokens.multi.getAddresses('addresses', {\n  network: 'network',\n});\n\nconsole.log(response.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/tokens/multi/$ADDRESSES \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.tokens.multi.get_addresses',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.onchain.networks.tokens.multi.get_addresses(\n    addresses="addresses",\n    network="network",\n)\nprint(response.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/tokens/multi/$ADDRESSES \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2332,14 +2500,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.onchain.networks.tokens.ohlcv.getTimeframe('day', {\n  network: 'network',\n  token_address: 'token_address',\n});\n\nconsole.log(response.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/tokens/$TOKEN_ADDRESS/ohlcv/$TIMEFRAME \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.tokens.ohlcv.get_timeframe',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.onchain.networks.tokens.ohlcv.get_timeframe(\n    timeframe="day",\n    network="network",\n    token_address="token_address",\n)\nprint(response.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/tokens/$TOKEN_ADDRESS/ohlcv/$TIMEFRAME \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2370,14 +2538,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst pool = await client.onchain.networks.tokens.pools.get('token_address', {\n  network: 'network',\n});\n\nconsole.log(pool.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/tokens/$TOKEN_ADDRESS/pools \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.tokens.pools.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\npool = client.onchain.networks.tokens.pools.get(\n    token_address="token_address",\n    network="network",\n)\nprint(pool.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/tokens/$TOKEN_ADDRESS/pools \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2400,14 +2568,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst topHolder = await client.onchain.networks.tokens.topHolders.get('address', {\n  network: 'network',\n});\n\nconsole.log(topHolder.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/tokens/$ADDRESS/top_holders \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.tokens.top_holders.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ntop_holder = client.onchain.networks.tokens.top_holders.get(\n    address="address",\n    network="network",\n)\nprint(top_holder.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/tokens/$ADDRESS/top_holders \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2435,14 +2603,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst topTrader = await client.onchain.networks.tokens.topTraders.get('token_address', {\n  network_id: 'network_id',\n});\n\nconsole.log(topTrader.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK_ID/tokens/$TOKEN_ADDRESS/top_traders \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.tokens.top_traders.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ntop_trader = client.onchain.networks.tokens.top_traders.get(\n    token_address="token_address",\n    network_id="network_id",\n)\nprint(top_trader.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK_ID/tokens/$TOKEN_ADDRESS/top_traders \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2474,14 +2642,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst trade = await client.onchain.networks.tokens.trades.get('token_address', {\n  network: 'network',\n});\n\nconsole.log(trade.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/tokens/$TOKEN_ADDRESS/trades \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.tokens.trades.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ntrade = client.onchain.networks.tokens.trades.get(\n    token_address="token_address",\n    network="network",\n)\nprint(trade.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/tokens/$TOKEN_ADDRESS/trades \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2514,14 +2682,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.onchain.networks.tokens.trades.getRange('token_address', {\n  network: 'network',\n  from: 'from',\n  to: 'to',\n});\n\nconsole.log(response.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/tokens/$TOKEN_ADDRESS/trades/range \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.tokens.trades.get_range',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.onchain.networks.tokens.trades.get_range(\n    token_address="token_address",\n    network="network",\n    from_="from",\n    to="to",\n)\nprint(response.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/tokens/$TOKEN_ADDRESS/trades/range \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2549,14 +2717,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst trendingPool = await client.onchain.networks.trendingPools.get();\n\nconsole.log(trendingPool.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/trending_pools \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.trending_pools.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ntrending_pool = client.onchain.networks.trending_pools.get()\nprint(trending_pool.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/trending_pools \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2585,14 +2753,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.onchain.networks.trendingPools.getNetwork('network');\n\nconsole.log(response.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/trending_pools \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.trending_pools.get_network',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.onchain.networks.trending_pools.get_network(\n    network="network",\n)\nprint(response.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/trending_pools \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2624,14 +2792,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst trade = await client.onchain.networks.wallets.trades.get('address', { network: 'network' });\n\nconsole.log(trade.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/wallets/$ADDRESS/trades \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.wallets.trades.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ntrade = client.onchain.networks.wallets.trades.get(\n    address="address",\n    network="network",\n)\nprint(trade.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/wallets/$ADDRESS/trades \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2663,14 +2831,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst transfer = await client.onchain.networks.wallets.transfers.get('address', {\n  network: 'network',\n});\n\nconsole.log(transfer.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/wallets/$ADDRESS/transfers \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.networks.wallets.transfers.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ntransfer = client.onchain.networks.wallets.transfers.get(\n    address="address",\n    network="network",\n)\nprint(transfer.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/networks/$NETWORK/wallets/$ADDRESS/transfers \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2731,14 +2899,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst megafilter = await client.onchain.pools.megafilter.get();\n\nconsole.log(megafilter.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/pools/megafilter \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.pools.megafilter.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nmegafilter = client.onchain.pools.megafilter.get()\nprint(megafilter.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/pools/megafilter \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2761,14 +2929,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst trendingSearch = await client.onchain.pools.trendingSearch.get();\n\nconsole.log(trendingSearch.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/pools/trending_search \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.pools.trending_search.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ntrending_search = client.onchain.pools.trending_search.get()\nprint(trending_search.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/pools/trending_search \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2792,14 +2960,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst pool = await client.onchain.search.pools.get();\n\nconsole.log(pool.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/search/pools \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.search.pools.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\npool = client.onchain.search.pools.get()\nprint(pool.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/search/pools \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2831,14 +2999,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.onchain.simple.networks.tokenPrice.getAddresses('addresses', {\n  network: 'network',\n});\n\nconsole.log(response.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/simple/networks/$NETWORK/token_price/$ADDRESSES \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.simple.networks.token_price.get_addresses',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.onchain.simple.networks.token_price.get_addresses(\n    addresses="addresses",\n    network="network",\n)\nprint(response.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/simple/networks/$NETWORK/token_price/$ADDRESSES \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2870,14 +3038,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.onchain.simple.tokenPrice.getMulti({ tokens: 'tokens' });\n\nconsole.log(response.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/simple/token_price/multi \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.simple.token_price.get_multi',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.onchain.simple.token_price.get_multi(\n    tokens="tokens",\n)\nprint(response.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/simple/token_price/multi \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2906,14 +3074,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.onchain.tokens.getMulti({ tokens: 'tokens' });\n\nconsole.log(response.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/tokens/multi \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.tokens.get_multi',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.onchain.tokens.get_multi(\n    tokens="tokens",\n)\nprint(response.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/tokens/multi \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2937,14 +3105,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst infoRecentlyUpdated = await client.onchain.tokens.infoRecentlyUpdated.get();\n\nconsole.log(infoRecentlyUpdated.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/tokens/info_recently_updated \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.tokens.info_recently_updated.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ninfo_recently_updated = client.onchain.tokens.info_recently_updated.get()\nprint(info_recently_updated.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/tokens/info_recently_updated \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -2976,14 +3144,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst balance = await client.onchain.wallets.balances.get('address', { networks: 'networks' });\n\nconsole.log(balance.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/wallets/$ADDRESS/balances \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.wallets.balances.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nbalance = client.onchain.wallets.balances.get(\n    address="address",\n    networks="networks",\n)\nprint(balance.data)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/wallets/$ADDRESS/balances \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -3012,14 +3180,44 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst pnl = await client.onchain.wallets.pnl.get('address', { networks: 'networks' });\n\nconsole.log(pnl.data);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/onchain/wallets/$ADDRESS/pnl \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'onchain.wallets.pnl.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\npnl = client.onchain.wallets.pnl.get(\n    address="address",\n    networks="networks",\n)\nprint(pnl.data)',
       },
+    },
+  },
+  {
+    name: 'get',
+    endpoint: '/onchain/wallets/{address}/pnl_chart',
+    httpMethod: 'get',
+    summary: 'PnL Chart by Wallet Address',
+    description: 'To query the daily realized PnL of a wallet address across networks',
+    stainlessPath: '(resource) onchain.wallets.pnl_chart > (method) get',
+    qualified: 'client.onchain.wallets.pnlChart.get',
+    params: ['address: string;', 'networks: string;', 'days?: number;', "interval?: 'daily';"],
+    response:
+      '{ data: { id: string; attributes: { buckets: object[]; last_updated_at: string; wallet_address: string; }; type: string; }; }',
+    markdown:
+      "## get\n\n`client.onchain.wallets.pnlChart.get(address: string, networks: string, days?: number, interval?: 'daily'): { data: object; }`\n\n**get** `/onchain/wallets/{address}/pnl_chart`\n\nTo query the daily realized PnL of a wallet address across networks\n\n### Parameters\n\n- `address: string`\n\n- `networks: string`\n  Query PnL by networks, comma-separated if more than one. \n*refers to [supported networks](/reference/wallet-pnl-chart#supported-networks).\n\n- `days?: number`\n  Data up to number of days ago, including today. \nDefault value: 30 \nValid values: 1...365\n\n- `interval?: 'daily'`\n  Data interval. \nDefault value: daily\n\n### Returns\n\n- `{ data: { id: string; attributes: { buckets: object[]; last_updated_at: string; wallet_address: string; }; type: string; }; }`\n\n  - `data: { id: string; attributes: { buckets: { cumulative_realized_pnl_usd: string; realized_pnl_usd: string; timestamp: string; trade_count: number; volume_usd: string; }[]; last_updated_at: string; wallet_address: string; }; type: string; }`\n\n### Example\n\n```typescript\nimport Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko();\n\nconst pnlChart = await client.onchain.wallets.pnlChart.get('address', { networks: 'networks' });\n\nconsole.log(pnlChart);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.onchain.wallets.pnlChart.get',
+        example:
+          "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst pnlChart = await client.onchain.wallets.pnlChart.get('address', { networks: 'networks' });\n\nconsole.log(pnlChart.data);",
+      },
       http: {
         example:
-          'curl https://pro-api.coingecko.com/api/v3/onchain/wallets/$ADDRESS/pnl \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+          'curl https://pro-api.coingecko.com/api/v3/onchain/wallets/$ADDRESS/pnl_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
+      python: {
+        method: 'onchain.wallets.pnl_chart.get',
+        example:
+          'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\npnl_chart = client.onchain.wallets.pnl_chart.get(\n    address="address",\n    networks="networks",\n)\nprint(pnl_chart.data)',
       },
     },
   },
@@ -3040,14 +3238,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst ping = await client.ping.get();\n\nconsole.log(ping.gecko_says);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/ping \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'ping.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nping = client.ping.get()\nprint(ping.gecko_says)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/ping \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -3076,14 +3274,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.publicTreasury.getCoinID('coin_id', { entity: 'companies' });\n\nconsole.log(response);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/$ENTITY/public_treasury/$COIN_ID \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'public_treasury.get_coin_id',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.public_treasury.get_coin_id(\n    coin_id="coin_id",\n    entity="companies",\n)\nprint(response)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/$ENTITY/public_treasury/$COIN_ID \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -3106,14 +3304,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.publicTreasury.getEntityID('entity_id');\n\nconsole.log(response.id);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/public_treasury/$ENTITY_ID \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'public_treasury.get_entity_id',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.public_treasury.get_entity_id(\n    entity_id="entity_id",\n)\nprint(response.id)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/public_treasury/$ENTITY_ID \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -3136,14 +3334,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.publicTreasury.getHoldingChart('coin_id', {\n  entity_id: 'entity_id',\n  days: 'days',\n});\n\nconsole.log(response.holding_value_in_usd);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/public_treasury/$ENTITY_ID/$COIN_ID/holding_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'public_treasury.get_holding_chart',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.public_treasury.get_holding_chart(\n    coin_id="coin_id",\n    entity_id="entity_id",\n    days="days",\n)\nprint(response.holding_value_in_usd)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/public_treasury/$ENTITY_ID/$COIN_ID/holding_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -3173,14 +3371,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.publicTreasury.getTransactionHistory('entity_id');\n\nconsole.log(response.transactions);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/public_treasury/$ENTITY_ID/transaction_history \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'public_treasury.get_transaction_history',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.public_treasury.get_transaction_history(\n    entity_id="entity_id",\n)\nprint(response.transactions)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/public_treasury/$ENTITY_ID/transaction_history \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -3190,27 +3388,27 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     httpMethod: 'get',
     summary: 'RWA List',
     description:
-      'To query all the supported tokenized real world assets (RWAs) on CoinGecko with RWA ID, name and symbol',
+      'To query all the supported real world assets (RWAs) on CoinGecko with RWA ID, name and symbol',
     stainlessPath: '(resource) rwas > (method) get_list',
     qualified: 'client.rwas.getList',
     params: ["asset_type?: 'stock' | 'commodity' | 'etf';"],
     response: "{ id: string; asset_type: 'stock' | 'commodity' | 'etf'; name: string; symbol: string; }[]",
     markdown:
-      "## get_list\n\n`client.rwas.getList(asset_type?: 'stock' | 'commodity' | 'etf'): { id: string; asset_type: 'stock' | 'commodity' | 'etf'; name: string; symbol: string; }[]`\n\n**get** `/rwas/list`\n\nTo query all the supported tokenized real world assets (RWAs) on CoinGecko with RWA ID, name and symbol\n\n### Parameters\n\n- `asset_type?: 'stock' | 'commodity' | 'etf'`\n  Filter by RWA asset type.\n\n### Returns\n\n- `{ id: string; asset_type: 'stock' | 'commodity' | 'etf'; name: string; symbol: string; }[]`\n\n### Example\n\n```typescript\nimport Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko();\n\nconst response = await client.rwas.getList();\n\nconsole.log(response);\n```",
+      "## get_list\n\n`client.rwas.getList(asset_type?: 'stock' | 'commodity' | 'etf'): { id: string; asset_type: 'stock' | 'commodity' | 'etf'; name: string; symbol: string; }[]`\n\n**get** `/rwas/list`\n\nTo query all the supported real world assets (RWAs) on CoinGecko with RWA ID, name and symbol\n\n### Parameters\n\n- `asset_type?: 'stock' | 'commodity' | 'etf'`\n  Filter by RWA asset type.\n\n### Returns\n\n- `{ id: string; asset_type: 'stock' | 'commodity' | 'etf'; name: string; symbol: string; }[]`\n\n### Example\n\n```typescript\nimport Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko();\n\nconst response = await client.rwas.getList();\n\nconsole.log(response);\n```",
     perLanguage: {
       typescript: {
         method: 'client.rwas.getList',
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.rwas.getList();\n\nconsole.log(response);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/rwas/list \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'rwas.get_list',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.rwas.get_list()\nprint(response)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/rwas/list \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -3225,6 +3423,7 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     params: [
       "asset_type?: 'stock' | 'commodity' | 'etf';",
       'ids?: string;',
+      'include_non_tokenized?: boolean;',
       'issuer?: string;',
       'names?: string;',
       "order?: 'market_cap_asc' | 'market_cap_desc' | 'volume_asc' | 'volume_desc' | 'id_asc' | 'id_desc';",
@@ -3238,21 +3437,21 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     response:
       "{ id: string; asset_type: 'stock' | 'commodity' | 'etf'; image: string; name: string; symbol: string; tokenized_market_data: { current_price?: number; high_24h?: number; last_updated?: string; low_24h?: number; market_cap?: number; market_cap_change_24h?: number; market_cap_change_percentage_24h?: number; price_change_24h?: number; price_change_percentage_14d_in_currency?: number; price_change_percentage_1h_in_currency?: number; price_change_percentage_1y_in_currency?: number; price_change_percentage_200d_in_currency?: number; price_change_percentage_24h?: number; price_change_percentage_24h_in_currency?: number; price_change_percentage_30d_in_currency?: number; price_change_percentage_7d_in_currency?: number; sparkline_in_7d?: { price?: number[]; }; total_volume?: number; }; }[]",
     markdown:
-      "## get_markets\n\n`client.rwas.getMarkets(asset_type?: 'stock' | 'commodity' | 'etf', ids?: string, issuer?: string, names?: string, order?: 'market_cap_asc' | 'market_cap_desc' | 'volume_asc' | 'volume_desc' | 'id_asc' | 'id_desc', page?: number, per_page?: number, precision?: string, price_change_percentage?: string, sparkline?: boolean, symbols?: string): { id: string; asset_type: 'stock' | 'commodity' | 'etf'; image: string; name: string; symbol: string; tokenized_market_data: object; }[]`\n\n**get** `/rwas/markets`\n\nTo query all the supported RWAs with price, market cap, volume and market related data\n\n### Parameters\n\n- `asset_type?: 'stock' | 'commodity' | 'etf'`\n  Filter by RWA asset type.\n\n- `ids?: string`\n  RWAs' IDs, comma-separated if querying more than 1 RWA. \n*refers to [`/rwas/list`](/reference/rwas-list)\n\n- `issuer?: string`\n  Filter based on RWAs' issuer. \n*refers to [`/rwas/issuers/list`](/reference/rwas-issuers-list)\n\n- `names?: string`\n  RWAs' names, comma-separated if querying more than 1 RWA.\n\n- `order?: 'market_cap_asc' | 'market_cap_desc' | 'volume_asc' | 'volume_desc' | 'id_asc' | 'id_desc'`\n  Sort result by field. \nDefault: market_cap_desc\n\n- `page?: number`\n  Page through results. \nDefault: 1\n\n- `per_page?: number`\n  Total results per page. \nDefault: 100 \nValid values: 1...250\n\n- `precision?: string`\n  Decimal places for currency price value\n\n- `price_change_percentage?: string`\n  Include price change percentage timeframe, comma-separated if querying more than 1 timeframe. \nValid values: `1h`, `24h`, `7d`, `14d`, `30d`, `200d`, `1y`\n\n- `sparkline?: boolean`\n  Include sparkline 7-day data. \nDefault: false\n\n- `symbols?: string`\n  RWAs' symbols, comma-separated if querying more than 1 RWA.\n\n### Returns\n\n- `{ id: string; asset_type: 'stock' | 'commodity' | 'etf'; image: string; name: string; symbol: string; tokenized_market_data: { current_price?: number; high_24h?: number; last_updated?: string; low_24h?: number; market_cap?: number; market_cap_change_24h?: number; market_cap_change_percentage_24h?: number; price_change_24h?: number; price_change_percentage_14d_in_currency?: number; price_change_percentage_1h_in_currency?: number; price_change_percentage_1y_in_currency?: number; price_change_percentage_200d_in_currency?: number; price_change_percentage_24h?: number; price_change_percentage_24h_in_currency?: number; price_change_percentage_30d_in_currency?: number; price_change_percentage_7d_in_currency?: number; sparkline_in_7d?: { price?: number[]; }; total_volume?: number; }; }[]`\n\n### Example\n\n```typescript\nimport Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko();\n\nconst response = await client.rwas.getMarkets();\n\nconsole.log(response);\n```",
+      "## get_markets\n\n`client.rwas.getMarkets(asset_type?: 'stock' | 'commodity' | 'etf', ids?: string, include_non_tokenized?: boolean, issuer?: string, names?: string, order?: 'market_cap_asc' | 'market_cap_desc' | 'volume_asc' | 'volume_desc' | 'id_asc' | 'id_desc', page?: number, per_page?: number, precision?: string, price_change_percentage?: string, sparkline?: boolean, symbols?: string): { id: string; asset_type: 'stock' | 'commodity' | 'etf'; image: string; name: string; symbol: string; tokenized_market_data: object; }[]`\n\n**get** `/rwas/markets`\n\nTo query all the supported RWAs with price, market cap, volume and market related data\n\n### Parameters\n\n- `asset_type?: 'stock' | 'commodity' | 'etf'`\n  Filter by RWA asset type.\n\n- `ids?: string`\n  RWAs' IDs, comma-separated if querying more than 1 RWA. \n*refers to [`/rwas/list`](/reference/rwas-list)\n\n- `include_non_tokenized?: boolean`\n  Include non-tokenized RWAs, which have no tokenized market data. \nDefault: false\n\n- `issuer?: string`\n  Filter based on RWAs' issuer. \n*refers to [`/rwas/issuers/list`](/reference/rwas-issuers-list)\n\n- `names?: string`\n  RWAs' names, comma-separated if querying more than 1 RWA.\n\n- `order?: 'market_cap_asc' | 'market_cap_desc' | 'volume_asc' | 'volume_desc' | 'id_asc' | 'id_desc'`\n  Sort result by field. \nDefault: market_cap_desc\n\n- `page?: number`\n  Page through results. \nDefault: 1\n\n- `per_page?: number`\n  Total results per page. \nDefault: 100 \nValid values: 1...250\n\n- `precision?: string`\n  Decimal places for currency price value\n\n- `price_change_percentage?: string`\n  Include price change percentage timeframe, comma-separated if querying more than 1 timeframe. \nValid values: `1h`, `24h`, `7d`, `14d`, `30d`, `200d`, `1y`\n\n- `sparkline?: boolean`\n  Include sparkline 7-day data. \nDefault: false\n\n- `symbols?: string`\n  RWAs' symbols, comma-separated if querying more than 1 RWA.\n\n### Returns\n\n- `{ id: string; asset_type: 'stock' | 'commodity' | 'etf'; image: string; name: string; symbol: string; tokenized_market_data: { current_price?: number; high_24h?: number; last_updated?: string; low_24h?: number; market_cap?: number; market_cap_change_24h?: number; market_cap_change_percentage_24h?: number; price_change_24h?: number; price_change_percentage_14d_in_currency?: number; price_change_percentage_1h_in_currency?: number; price_change_percentage_1y_in_currency?: number; price_change_percentage_200d_in_currency?: number; price_change_percentage_24h?: number; price_change_percentage_24h_in_currency?: number; price_change_percentage_30d_in_currency?: number; price_change_percentage_7d_in_currency?: number; sparkline_in_7d?: { price?: number[]; }; total_volume?: number; }; }[]`\n\n### Example\n\n```typescript\nimport Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko();\n\nconst response = await client.rwas.getMarkets();\n\nconsole.log(response);\n```",
     perLanguage: {
       typescript: {
         method: 'client.rwas.getMarkets',
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.rwas.getMarkets();\n\nconsole.log(response);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/rwas/markets \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'rwas.get_markets',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.rwas.get_markets()\nprint(response)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/rwas/markets \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -3281,14 +3480,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.rwas.getID('id');\n\nconsole.log(response.id);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/rwas/$ID \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'rwas.get_id',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.rwas.get_id(\n    id="id",\n)\nprint(response.id)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/rwas/$ID \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -3309,14 +3508,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.rwas.issuers.getList();\n\nconsole.log(response);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/rwas/issuers/list \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'rwas.issuers.get_list',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.rwas.issuers.get_list()\nprint(response)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/rwas/issuers/list \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -3340,14 +3539,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.rwas.issuers.getID('id');\n\nconsole.log(response.id);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/rwas/issuers/$ID \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'rwas.issuers.get_id',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.rwas.issuers.get_id(\n    "id",\n)\nprint(response.id)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/rwas/issuers/$ID \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -3371,14 +3570,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst marketChart = await client.rwas.marketChart.get('id');\n\nconsole.log(marketChart.tokenized_market_caps);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/rwas/$ID/market_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'rwas.market_chart.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nmarket_chart = client.rwas.market_chart.get(\n    id="id",\n)\nprint(market_chart.tokenized_market_caps)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/rwas/$ID/market_chart \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -3410,14 +3609,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst ticker = await client.rwas.tickers.get('id');\n\nconsole.log(ticker.name);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/rwas/$ID/tickers \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'rwas.tickers.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nticker = client.rwas.tickers.get(\n    id="id",\n)\nprint(ticker.name)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/rwas/$ID/tickers \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -3431,23 +3630,23 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     qualified: 'client.search.get',
     params: ['query: string;'],
     response:
-      '{ categories: { id: string; name: string; }[]; coins: { id: string; api_symbol: string; large: string; market_cap_rank: number; name: string; symbol: string; thumb: string; }[]; exchanges: { id: string; large: string; market_type: string; name: string; thumb: string; }[]; icos: {  }[]; nfts: { id: string; name: string; symbol: string; thumb: string; }[]; }',
+      "{ categories: { id: string; name: string; }[]; coins: { id: string; api_symbol: string; large: string; market_cap_rank: number; name: string; symbol: string; thumb: string; }[]; exchanges: { id: string; large: string; market_type: string; name: string; thumb: string; }[]; icos: {  }[]; nfts: { id: string; name: string; symbol: string; thumb: string; }[]; rwas: { id: string; asset_type: 'stock' | 'commodity' | 'etf'; name: string; symbol: string; }[]; }",
     markdown:
-      "## get\n\n`client.search.get(query: string): { categories: object[]; coins: object[]; exchanges: object[]; icos: object[]; nfts: object[]; }`\n\n**get** `/search`\n\nTo search for coins, categories and markets listed on CoinGecko\n\n### Parameters\n\n- `query: string`\n  Search query\n\n### Returns\n\n- `{ categories: { id: string; name: string; }[]; coins: { id: string; api_symbol: string; large: string; market_cap_rank: number; name: string; symbol: string; thumb: string; }[]; exchanges: { id: string; large: string; market_type: string; name: string; thumb: string; }[]; icos: {  }[]; nfts: { id: string; name: string; symbol: string; thumb: string; }[]; }`\n\n  - `categories: { id: string; name: string; }[]`\n  - `coins: { id: string; api_symbol: string; large: string; market_cap_rank: number; name: string; symbol: string; thumb: string; }[]`\n  - `exchanges: { id: string; large: string; market_type: string; name: string; thumb: string; }[]`\n  - `icos: {  }[]`\n  - `nfts: { id: string; name: string; symbol: string; thumb: string; }[]`\n\n### Example\n\n```typescript\nimport Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko();\n\nconst search = await client.search.get({ query: 'query' });\n\nconsole.log(search);\n```",
+      "## get\n\n`client.search.get(query: string): { categories: object[]; coins: object[]; exchanges: object[]; icos: object[]; nfts: object[]; rwas: object[]; }`\n\n**get** `/search`\n\nTo search for coins, categories and markets listed on CoinGecko\n\n### Parameters\n\n- `query: string`\n  Search query\n\n### Returns\n\n- `{ categories: { id: string; name: string; }[]; coins: { id: string; api_symbol: string; large: string; market_cap_rank: number; name: string; symbol: string; thumb: string; }[]; exchanges: { id: string; large: string; market_type: string; name: string; thumb: string; }[]; icos: {  }[]; nfts: { id: string; name: string; symbol: string; thumb: string; }[]; rwas: { id: string; asset_type: 'stock' | 'commodity' | 'etf'; name: string; symbol: string; }[]; }`\n\n  - `categories: { id: string; name: string; }[]`\n  - `coins: { id: string; api_symbol: string; large: string; market_cap_rank: number; name: string; symbol: string; thumb: string; }[]`\n  - `exchanges: { id: string; large: string; market_type: string; name: string; thumb: string; }[]`\n  - `icos: {  }[]`\n  - `nfts: { id: string; name: string; symbol: string; thumb: string; }[]`\n  - `rwas: { id: string; asset_type: 'stock' | 'commodity' | 'etf'; name: string; symbol: string; }[]`\n\n### Example\n\n```typescript\nimport Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko();\n\nconst search = await client.search.get({ query: 'query' });\n\nconsole.log(search);\n```",
     perLanguage: {
       typescript: {
         method: 'client.search.get',
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst search = await client.search.get({ query: 'query' });\n\nconsole.log(search.categories);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/search \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'search.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nsearch = client.search.get(\n    query="query",\n)\nprint(search.categories)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/search \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -3470,14 +3669,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst trending = await client.search.trending.get();\n\nconsole.log(trending.categories);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/search/trending \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'search.trending.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\ntrending = client.search.trending.get()\nprint(trending.categories)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/search/trending \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -3511,14 +3710,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst price = await client.simple.price.get({ vs_currencies: 'vs_currencies' });\n\nconsole.log(price);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/simple/price \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'simple.price.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nprice = client.simple.price.get(\n    vs_currencies="vs_currencies",\n)\nprint(price)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/simple/price \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -3539,14 +3738,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst supportedVsCurrencies = await client.simple.supportedVsCurrencies.get();\n\nconsole.log(supportedVsCurrencies);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/simple/supported_vs_currencies \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'simple.supported_vs_currencies.get',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nsupported_vs_currencies = client.simple.supported_vs_currencies.get()\nprint(supported_vs_currencies)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/simple/supported_vs_currencies \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -3577,14 +3776,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.simple.tokenPrice.getID('id', {\n  contract_addresses: 'contract_addresses',\n  vs_currencies: 'vs_currencies',\n});\n\nconsole.log(response);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/simple/token_price/$ID \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'simple.token_price.get_id',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.simple.token_price.get_id(\n    id="id",\n    contract_addresses="contract_addresses",\n    vs_currencies="vs_currencies",\n)\nprint(response)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/simple/token_price/$ID \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },
@@ -3608,14 +3807,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Coingecko from '@coingecko/coingecko-typescript';\n\nconst client = new Coingecko({\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.tokenLists.getAllJson('asset_platform_id');\n\nconsole.log(response.keywords);",
       },
+      http: {
+        example:
+          'curl https://pro-api.coingecko.com/api/v3/token_lists/$ASSET_PLATFORM_ID/all.json \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
+      },
       python: {
         method: 'token_lists.get_all_json',
         example:
           'import os\nfrom coingecko_sdk import Coingecko\n\nclient = Coingecko(\n    pro_api_key=os.environ.get("COINGECKO_PRO_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.token_lists.get_all_json(\n    "asset_platform_id",\n)\nprint(response.keywords)',
-      },
-      http: {
-        example:
-          'curl https://pro-api.coingecko.com/api/v3/token_lists/$ASSET_PLATFORM_ID/all.json \\\n    -H "x-cg-pro-api-key: $COINGECKO_PRO_API_KEY"',
       },
     },
   },

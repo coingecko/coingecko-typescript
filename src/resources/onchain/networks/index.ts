@@ -23,6 +23,7 @@ export {
   type PoolGetParams,
   type PoolGetAddressParams,
 } from './pools/index';
+export { StatsChart, type StatsChartGetResponse, type StatsChartGetParams } from './stats-chart';
 export {
   Tokens,
   type TokenItem,

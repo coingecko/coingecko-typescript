@@ -29,8 +29,8 @@ export class Rwas extends APIResource {
   }
 
   /**
-   * To query all the supported tokenized real world assets (RWAs) on CoinGecko with
-   * RWA ID, name and symbol
+   * To query all the supported real world assets (RWAs) on CoinGecko with RWA ID,
+   * name and symbol
    */
   getList(
     query: RwaGetListParams | null | undefined = {},
@@ -522,6 +522,11 @@ export interface RwaGetMarketsParams {
    * [`/rwas/list`](/reference/rwas-list)
    */
   ids?: string;
+
+  /**
+   * Include non-tokenized RWAs, which have no tokenized market data. Default: false
+   */
+  include_non_tokenized?: boolean;
 
   /**
    * Filter based on RWAs' issuer. \*refers to

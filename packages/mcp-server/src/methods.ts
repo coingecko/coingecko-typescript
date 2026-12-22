@@ -23,6 +23,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/coins/{id}',
   },
   {
+    clientCallName: 'client.coins.getMegafilter',
+    fullyQualifiedName: 'coins.getMegafilter',
+    httpMethod: 'get',
+    httpPath: '/coins/megafilter',
+  },
+  {
     clientCallName: 'client.coins.categories.get',
     fullyQualifiedName: 'coins.categories.get',
     httpMethod: 'get',
@@ -147,6 +153,18 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'derivatives.get',
     httpMethod: 'get',
     httpPath: '/derivatives',
+  },
+  {
+    clientCallName: 'client.derivatives.getLiquidationHeatmap',
+    fullyQualifiedName: 'derivatives.getLiquidationHeatmap',
+    httpMethod: 'get',
+    httpPath: '/derivatives/liquidation_heatmap',
+  },
+  {
+    clientCallName: 'client.derivatives.getLiquidationMap',
+    fullyQualifiedName: 'derivatives.getLiquidationMap',
+    httpMethod: 'get',
+    httpPath: '/derivatives/liquidation_map',
   },
   {
     clientCallName: 'client.derivatives.exchanges.get',
@@ -401,6 +419,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/onchain/networks/{network}/pools/{pool_address}/trades/range',
   },
   {
+    clientCallName: 'client.onchain.networks.statsChart.get',
+    fullyQualifiedName: 'onchain.networks.statsChart.get',
+    httpMethod: 'get',
+    httpPath: '/onchain/networks/{network}/stats_chart',
+  },
+  {
     clientCallName: 'client.onchain.networks.tokens.getAddress',
     fullyQualifiedName: 'onchain.networks.tokens.getAddress',
     httpMethod: 'get',
@@ -537,6 +561,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'onchain.wallets.pnl.get',
     httpMethod: 'get',
     httpPath: '/onchain/wallets/{address}/pnl',
+  },
+  {
+    clientCallName: 'client.onchain.wallets.pnlChart.get',
+    fullyQualifiedName: 'onchain.wallets.pnlChart.get',
+    httpMethod: 'get',
+    httpPath: '/onchain/wallets/{address}/pnl_chart',
   },
   {
     clientCallName: 'client.ping.get',

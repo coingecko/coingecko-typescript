@@ -77,6 +77,7 @@ describe('resource rwas', () => {
         {
           asset_type: 'stock',
           ids: 'ids',
+          include_non_tokenized: true,
           issuer: 'issuer',
           names: 'names',
           order: 'market_cap_asc',

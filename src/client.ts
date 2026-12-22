@@ -40,8 +40,22 @@ import {
   PublicTreasuryGetTransactionHistoryResponse,
 } from './resources/public-treasury';
 import { TokenListGetAllJsonResponse, TokenLists } from './resources/token-lists';
-import { CoinGetIDParams, CoinGetIDResponse, Coins } from './resources/coins/coins';
-import { DerivativeGetResponse, Derivatives } from './resources/derivatives/derivatives';
+import {
+  CoinGetIDParams,
+  CoinGetIDResponse,
+  CoinGetMegafilterParams,
+  CoinGetMegafilterResponse,
+  Coins,
+} from './resources/coins/coins';
+import {
+  DerivativeGetLiquidationHeatmapParams,
+  DerivativeGetLiquidationHeatmapResponse,
+  DerivativeGetLiquidationMapParams,
+  DerivativeGetLiquidationMapResponse,
+  DerivativeGetParams,
+  DerivativeGetResponse,
+  Derivatives,
+} from './resources/derivatives/derivatives';
 import {
   ExchangeGetIDParams,
   ExchangeGetIDResponse,
@@ -907,10 +921,20 @@ export declare namespace Coingecko {
   export {
     Coins as Coins,
     type CoinGetIDResponse as CoinGetIDResponse,
+    type CoinGetMegafilterResponse as CoinGetMegafilterResponse,
     type CoinGetIDParams as CoinGetIDParams,
+    type CoinGetMegafilterParams as CoinGetMegafilterParams,
   };
 
-  export { Derivatives as Derivatives, type DerivativeGetResponse as DerivativeGetResponse };
+  export {
+    Derivatives as Derivatives,
+    type DerivativeGetResponse as DerivativeGetResponse,
+    type DerivativeGetLiquidationHeatmapResponse as DerivativeGetLiquidationHeatmapResponse,
+    type DerivativeGetLiquidationMapResponse as DerivativeGetLiquidationMapResponse,
+    type DerivativeGetParams as DerivativeGetParams,
+    type DerivativeGetLiquidationHeatmapParams as DerivativeGetLiquidationHeatmapParams,
+    type DerivativeGetLiquidationMapParams as DerivativeGetLiquidationMapParams,
+  };
 
   export {
     Entities as Entities,

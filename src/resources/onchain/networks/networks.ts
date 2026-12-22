@@ -11,6 +11,8 @@ import {
   NewPoolGetResponse,
   NewPools,
 } from './new-pools';
+import * as StatsChartAPI from './stats-chart';
+import { StatsChart, StatsChartGetParams, StatsChartGetResponse } from './stats-chart';
 import * as TrendingPoolsAPI from './trending-pools';
 import {
   TrendingPoolGetNetworkParams,
@@ -39,6 +41,7 @@ export class Networks extends APIResource {
   dexes: DexesAPI.Dexes = new DexesAPI.Dexes(this._client);
   newPools: NewPoolsAPI.NewPools = new NewPoolsAPI.NewPools(this._client);
   pools: PoolsAPI.Pools = new PoolsAPI.Pools(this._client);
+  statsChart: StatsChartAPI.StatsChart = new StatsChartAPI.StatsChart(this._client);
   tokens: TokensAPI.Tokens = new TokensAPI.Tokens(this._client);
   trendingPools: TrendingPoolsAPI.TrendingPools = new TrendingPoolsAPI.TrendingPools(this._client);
   wallets: WalletsAPI.Wallets = new WalletsAPI.Wallets(this._client);
@@ -98,6 +101,7 @@ export interface NetworkGetParams {
 Networks.Dexes = Dexes;
 Networks.NewPools = NewPools;
 Networks.Pools = Pools;
+Networks.StatsChart = StatsChart;
 Networks.Tokens = Tokens;
 Networks.TrendingPools = TrendingPools;
 Networks.Wallets = Wallets;
@@ -128,6 +132,12 @@ export declare namespace Networks {
     type PoolGetAddressResponse as PoolGetAddressResponse,
     type PoolGetParams as PoolGetParams,
     type PoolGetAddressParams as PoolGetAddressParams,
+  };
+
+  export {
+    StatsChart as StatsChart,
+    type StatsChartGetResponse as StatsChartGetResponse,
+    type StatsChartGetParams as StatsChartGetParams,
   };
 
   export {

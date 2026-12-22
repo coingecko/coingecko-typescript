@@ -170,7 +170,7 @@ export namespace ExchangeGetIDResponse {
     /**
      * Derivative base asset coin ID
      */
-    coin_id: string;
+    coin_id: string | null;
 
     /**
      * Derivative contract type
@@ -231,6 +231,11 @@ export namespace ExchangeGetIDResponse {
      * Derivative open interest in USD
      */
     open_interest_usd: number;
+
+    /**
+     * Derivative reference asset RWA ID
+     */
+    rwa_id: string | null;
 
     /**
      * Derivative ticker symbol
