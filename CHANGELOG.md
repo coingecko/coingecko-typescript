@@ -1,5 +1,12 @@
 # Changelog
 
+## [9.2.0](https://github.com/coingecko/coingecko-typescript/compare/v9.1.1...v9.2.0) (2026-12-22)
+
+
+### Features
+
+* New Derivative, PnL chart, Unique traders ([8fa3e54](https://github.com/coingecko/coingecko-typescript/commit/8fa3e5462a85f977829377d33786b794dd3955f4))
+
 ## [9.1.1](https://github.com/coingecko/coingecko-typescript/compare/v9.1.0...v9.1.1) (2026-12-07)
 
 
