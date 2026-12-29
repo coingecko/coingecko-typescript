@@ -1,5 +1,12 @@
 # Changelog
 
+## [9.2.1](https://github.com/coingecko/coingecko-typescript/compare/v9.2.0...v9.2.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** upgrade hono to fix CVE-2026-154431 (SC-729) ([#4](https://github.com/coingecko/coingecko-typescript/issues/4)) ([255800b](https://github.com/coingecko/coingecko-typescript/commit/255800b5b4e762fc1e27ed0e9378eb155ae4140d))
+
 ## [9.2.0](https://github.com/coingecko/coingecko-typescript/compare/v9.1.1...v9.2.0) (2026-12-22)
 
 
